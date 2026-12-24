@@ -23,3 +23,43 @@ summary{cursor:pointer;color:#805926}details{font-size:15px}details ul{padding-l
 .profile #viewer{overflow:auto;max-width:92vw;max-height:78dvh}.profile img{cursor:zoom-in}.profile img.large{max-width:none;max-height:none;width:clamp(1100px,145vw,2720px);cursor:zoom-out}
 @media(max-width:720px){.motto{font-size:clamp(16px,4.8vw,24px);letter-spacing:0}.actions,.actions button:first-child{font-size:13px;gap:5px}.actions i{width:22px;height:22px}.tabs{gap:17px}#archive h2{font-size:29px}}
 @media(max-width:370px){.actions small{display:none}}
+/* Motion and light */
+.reading,.clockline{position:absolute;bottom:0;left:0;width:100%;height:2px;pointer-events:none}
+.reading,.clockline div{transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#b58547,#ffe5ae);height:2px}
+.clockline{background:#ffffff15}
+.heroimg{opacity:0;transition:opacity 1.35s ease-in-out;transform-origin:58% 32%;animation:camera 17s ease-in-out infinite alternate}
+.heroimg.active{opacity:1}
+.heroimg:not(.active),.still .heroimg,.still .silk,.still .shine,.still .down,.still .watch:after{animation-play-state:paused}
+.silk{position:absolute;bottom:0;left:-3%;width:88%;height:27%;pointer-events:none;animation:tide 8s ease-in-out infinite alternate;transform-origin:30% 70%}
+.intro>*{animation:arrive .85s cubic-bezier(.17,.76,.21,1) backwards}
+.intro h1{animation-delay:.09s}.intro .motto{animation-delay:.18s}.intro .watch{animation-delay:.27s}
+.intro h1 span{display:inline-block;animation:spacing 1.35s ease-out backwards}
+.watch{position:relative;overflow:hidden;transition:transform .32s,box-shadow .32s}
+.watch:after{content:'';pointer-events:none;position:absolute;inset:0;background:linear-gradient(110deg,transparent 28%,#fff9 49%,transparent 68%);animation:glint 7s ease-in-out infinite}
+.down{display:inline-block;color:var(--gold);font-size:18px;animation:drift 2.8s ease-in-out infinite}
+#pause{font:14px Arial;color:var(--gold);border-color:#edcc9080}
+.slides button,.poster i,.bio,.award img,#shorts i,.actions i,.reach{transition:transform .42s,background-color .42s,color .42s,box-shadow .42s}
+nav a.on:after{animation:lineIn .42s ease-out}
+dialog[open] #viewer,dialog[open] .album img,details[open] ul{animation:arrive .36s ease-out}
+dialog[open]::backdrop{animation:dim .3s ease-out}
+.album:not([hidden]){display:flex;align-items:center;justify-content:space-between;color:white;height:48px;font-size:14px}
+.album button{font-size:22px}.album:not([hidden]) button:hover{color:var(--gold)}
+dialog:has(.album:not([hidden])) img{max-height:70dvh;animation:dim .32s ease-out}
+.tabs button{transition:color .25s,border-color .25s}
+@keyframes camera{to{transform:scale(1.07)}}
+@keyframes tide{from{transform:translate(-1%,10%) scaleY(.85);opacity:.65}to{transform:translate(4%,-4%) scaleY(1.12);opacity:1}}
+@keyframes arrive{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes spacing{from{opacity:0;letter-spacing:15px}}
+@keyframes lineIn{from{transform:scaleX(0)}}
+@keyframes glint{0%,66%{transform:translateX(-110%)}86%,100%{transform:translateX(110%)}}
+@keyframes drift{50%{transform:translateY(5px)}}
+@keyframes dim{from{opacity:0}to{opacity:1}}
+@media(hover:hover){
+.watch:hover,.bio:hover{transform:translateY(-4px);box-shadow:0 16px 36px #0002}
+.poster:hover i,.slides button:hover,#shorts button:hover i,.actions button:hover i{background:var(--gold);color:#0a1d33;transform:scale(1.08)}
+.poster:hover i{transform:translate(-50%,-50%) scale(1.12)}
+.award:hover img{transform:translateY(-4px);box-shadow:0 12px 24px #16254328}
+}
+@media(max-width:720px){.silk{width:120%;height:16%;bottom:2%;opacity:.55}.slides{gap:7px}.slides button{width:34px;height:34px}.slides em{font-size:12px}.slides b{font-size:18px}.slides #location{letter-spacing:0}.album span{font-size:12px}}
+@media(max-width:370px){.slides em{display:none}.slides{gap:5px}.slides button{width:31px;height:31px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,dialog::backdrop{animation:none!important;transition:none!important}.clockline{display:none}}
