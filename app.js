@@ -210,7 +210,28 @@ let sequence=0,albumIndex=-1,toastTimer;
 const photoNames={profile:'子牛个人介绍',P037:'长沙 · 课堂交流',P038:'深圳 · 生态发展大会',P047:'小班 · 现场实操',P049:'广东交通 · AI 分享',P032:'湖南都市职业学院 · 聘书颁发合影','mentor-stage':'湖南都市职业学院 · 与 AI 同行','mentor-talk':'湖南都市职业学院 · 就业与创业分享',H007:'湖南都市职业学院 · 就业创业导师聘书',P003:'2021 年度广东商界颁奖现场',D003:'图书实拍',D002:'《区块链数字金融》',H004:'2017 年荣誉牌匾',wechat:'子牛微信',website:'官网二维码'};
 const photoSets=[all('#stage .trainingPhotos [data-photo]').map(b=>b.dataset.photo),['P032','mentor-stage','mentor-talk','H007']];let photos=[];
 const stageLabels=Object.fromEntries(all('#stage .trainingPhotos [data-photo]').map(b=>[b.dataset.photo,b.querySelector('span').textContent.trim()]));
-Object.assign(photoNames,stageLabels);
+for(const [id,title] of Object.entries(stageLabels))if(!photoNames[id])photoNames[id]=title;
+const stagePicker=$('.station-filters');
+const stageBlocks=all('.station-order');
+let stageActive=photoSets[0];
+function filterTraining(set){
+ const tabs=all('.station-filters button');
+ if(!tabs.some(b=>b.dataset.set===set))return;
+ stagePicker.hidden=false;
+ tabs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.set===set)));
+ stageBlocks.forEach(section=>section.hidden=section.dataset.set!==set&&set!=='all');
+ stageActive=set==='all'?photoSets[0]:all('.station-order:not([hidden]) [data-photo]').map(b=>b.dataset.photo);
+ const text=tabs.find(b=>b.dataset.set===set).firstChild.textContent;
+ $('.station-status').textContent='显示'+text+'，共 '+stageActive.length+' 张照片';
+ $('.station-tip').hidden=!['archive','all'].includes(set);
+}
+stagePicker.addEventListener('click',event=>{
+ const button=event.target.closest('button[data-set]');
+ if(!button)return;
+ filterTraining(button.dataset.set);
+});
+filterTraining('all');
+for(const link of all('a[href="#stage"]'))link.addEventListener('click',()=>filterTraining('all'));
 function show(kind,html){
  sequence++;albumIndex=-1;halt();modal.className=kind;
  viewer.innerHTML=html;
@@ -242,7 +263,7 @@ function notify(message){
  }
 }
 function photo(key,order){
- photos=order?.includes(key)?order:photoSets.find(group=>group.includes(key))||[];const i=photos.indexOf(key),caption=photos===photoSets[0]?stageLabels[key]:photoNames[key];
+ photos=order?.includes(key)?order:photoSets.find(group=>group.includes(key))||[];const i=photos.indexOf(key),caption=photos===photoSets[0]||photos===stageActive?stageLabels[key]:photoNames[key];
  const name='media/'+key+(['wechat','website'].includes(key)?'.png':'.webp');
  const prev=i>=0?'<button aria-label="上一张" data-step="-1">'+icon('arrow')+'</button>':'';
  const next=i>=0?'<button aria-label="下一张" data-step="1">'+icon('arrow')+'</button>':'';
@@ -328,7 +349,7 @@ function copyItem(type,id){
 }
 function sharing(){
  const note=live?'手机和电脑共用一个网址。可分享整站，也可直接发一堂课或现场相册。':'本机预览仅在这台电脑上可见。复制的网址和海报二维码会打开原公开站，不能访问本机新版。';
- const lessonLink=live?'<button data-copy="gallery">'+icon('picture')+'培训现场 · 11 张照片</button><button data-copy="firstClass">'+icon('share')+'第一课 · AI 选题与脚本</button><button data-copy="secondClass">'+icon('share')+'第二课 · 企业知识库与报价</button>':'';
+ const lessonLink=live?'<button data-copy="gallery">'+icon('picture')+'培训现场 · 24 张照片</button><button data-copy="firstClass">'+icon('share')+'第一课 · AI 选题与脚本</button><button data-copy="secondClass">'+icon('share')+'第二课 · 企业知识库与报价</button>':'';
  show('small','<h3>分享与名片</h3><p>'+note+'</p><div class="dialogActions"><button data-copy="site">'+icon('copy')+'复制官网网址</button>'+lessonLink+(live&&$('#toolsA')?.open?'<button id="classLink">'+icon('share')+'分享这组课堂尺寸</button>':'')+'<button data-poster="card">'+icon('picture')+'生成个人名片</button><button data-poster="thought">'+icon('picture')+'保存课堂观点海报</button><button data-poster="lesson">'+icon('picture')+'保存课堂户型对比图</button><button data-photo="website">'+icon('share')+'查看官网二维码</button></div>');
 
  if(live&&$('#classLink'))$('#classLink').onclick=()=>copyText(canonical+'#room-'+example.wall+'-'+(example.reserve?1:0),'已复制带尺寸的课堂链接')
@@ -402,7 +423,8 @@ document.addEventListener('click',e=>{
  if(d.film!==undefined)movie(d.film,true,Number(d.start)||0);
  if(d.photo){
   const strip=el.closest('.zn-album');
-  const order=strip?Array.from(strip.querySelectorAll('[data-memory]'),b=>b.dataset.memory):null;
+  const order=strip?Array.from(strip.querySelectorAll('[data-memory]'),b=>b.dataset.memory):
+    el.closest('.trainingPhotos')?stageActive:el.closest('#story')&&photoSets[1].includes(d.photo)?photoSets[1]:null;
   photo(d.photo,order);
  }
  if(d.copy)copyItem(d.copy,d.id);
@@ -421,10 +443,11 @@ function route(){
  const match=hash.match(/^#watch-([0-9]+)$/);
  if(match&&videoById(match[1])){movie(match[1],false);return}
  if(modal.open)modal.close();
+ if(hash==='#stage')filterTraining('all');
  if(hash==='#book'){pickStory(3);jump($('.trail'))}
  const roomLink=hash.match(/^#room-(\d{3})-([01])$/);
  if(roomLink&&+roomLink[1]>=310&&+roomLink[1]<=430&&+roomLink[1]%5===0){
-   $('#toolsA').open=true;wall.value=roomLink[1];curtain.checked=roomLink[2]==='1';paintRoom();choosePanel(0);jump($('.plan'))
+   $('#advancedA').open=true;$('#toolsA').open=true;wall.value=roomLink[1];curtain.checked=roomLink[2]==='1';paintRoom();choosePanel(0);jump($('.plan'))
  }
  if(/^#ideas-[123]$/.test(hash)){pickThought(+hash.slice(-1)-1);jump($('#ideas'))}
  if(hash==='#deal')jump($('#speech'));

@@ -2366,6 +2366,10 @@ function traceFromLink(href,k){
 }
 function openChallenge(){
  const href=location.hash;
+ const advanced=href.match(/^#(lesson|practice)-(cut|compare|check|proof)$/);
+ if(advanced&&!(href==='#practice-cut'||href==='#lesson-compare')){
+   document.getElementById(advanced[1]==='lesson'?'advancedA':'advancedB').open=true
+ }
  if(href==='#lesson-proof'||href==='#practice-proof'){traceFromLink(href,href==='#lesson-proof'?'A':'B');return}
  if(Object.prototype.hasOwnProperty.call(workshopLinks,href)){openWorkshopLink(href,workshopLinks[href]);return}
  const match=/^#(lesson|practice)(-check)?$/.exec(href);
@@ -2413,7 +2417,7 @@ function rememberClassPosition(){
   // on its own heading after a width change. Keep a genuine reading position
   // instead once the visitor has moved on, focused a field or panned away.
   const id=location.hash.substring(1);
-  const target=['lesson','practice','speech','videos','about','mentor','ideas','honor','contact'].includes(id)?document.getElementById(id):null;
+  const target=['lesson','practice','speech','stage','videos','about','mentor','ideas','honor','contact'].includes(id)?document.getElementById(id):null;
   const chosen=active?.closest('.zn-class [data-q] [aria-pressed="true"]');
   const feedback=chosen?.closest('[data-q]')?.nextElementSibling;
   // An answer may already be fully visible without moving off the deep link.
@@ -2503,6 +2507,125 @@ function rememberClassPosition(){
 
 
 /* 99-run.js */
+{
+const book={"A":{"seen":{"fact":"普通清单背面印着 168 元。换一张送礼用的清单，正反两面都没标价。","topic":"拿掉小票，价格还藏在哪儿？","rows":[["open","从礼盒里抽出购物小票","送礼，拿掉小票就够了吗？"],["price","翻过随箱清单，拍近一点","看，背面还印着 168 元。"],["pair","换一张送礼用的清单，拍两面","换成这张，两面都没写价格。"]],"note":"查过的是这张清单。外箱和短信没查过，别承诺“绝对看不到价格”。","ask":"我开礼盒店。顾客问：“礼盒直接寄给我妈，能别让她看到价钱吗？”\n我掌握的情况是，普通清单背面印着 168 元。换一张送礼用的清单，正反两面都没标价。\n请找出顾客下单前最担心的事，把它写成一个具体的短视频选题。给我一条 15 秒脚本，分成三个连续镜头。每镜写清秒数、拍什么和一句能直接说的口播。\n第一镜就回应顾客。只写我能拍出来的动作和查过的事实，没查过的改成待验证的问题。最后提醒我拍摄前还要核实什么。","doc":"<div class=\"walk-types\"><span>AI 脚本示范</span><small>15 秒　/　3 镜</small></div><h3>拿掉小票，价格还藏在哪儿？</h3><ol class=\"walk-shots\"><li><svg class=\"walk-art\" aria-hidden=\"true\" viewBox=\"0 0 112 78\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><title>抽出购物小票</title><rect width=\"112\" height=\"78\" rx=\"5\" fill=\"#eae4d9\"/><path d=\"M0 60 112 49V78H0Z\" fill=\"#d8d0c1\"/><path d=\"m16 38 45-13 35 9-44 15z\" fill=\"#a23b2d\"/><path d=\"m16 38 36 11v21L16 58z\" fill=\"#873726\"/><path d=\"M52 49 96 34v21L52 70z\" fill=\"#bb5341\"/><path d=\"m34 44 43-14 6 1.8-44 14v20l-5-2z\" fill=\"#efc476\"/><path d=\"m38 32 5-2 36 10v20l-5 2V41z\" fill=\"#f6d694\"/><g transform=\"rotate(13 61 29)\"><path d=\"M47 6h32v36l-4-2-4 2-4-2-4 2-4-2-4 2-4-2-4 2z\" fill=\"#fffcf4\" stroke=\"#b6ab95\"/><path d=\"M53 13h20M53 18h14M53 23h20M53 28h20M53 33h11\" stroke=\"#5a6773\" stroke-width=\"1.5\"/></g><path d=\"M30 31V10m-6 6 6-6 6 6\" stroke=\"#93402b\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><div><small>0–4 秒</small><b>从礼盒里抽出购物小票</b><p>“送礼，拿掉小票就够了吗？”</p></div></li><li><svg class=\"walk-art\" aria-hidden=\"true\" viewBox=\"0 0 112 78\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><title>背面有金额</title><rect width=\"112\" height=\"78\" rx=\"5\" fill=\"#eae4d9\"/><path d=\"M0 60 112 49V78H0Z\" fill=\"#d8d0c1\"/><g transform=\"rotate(-6 55 39)\"><path d=\"M18 10h76v58H18z\" fill=\"#fffcf5\" stroke=\"#b9ad94\"/><path d=\"M28 18h31M28 24h55\" stroke=\"#a7a496\" stroke-width=\"2\"/><path d=\"M28 59h55\" stroke=\"#b2a994\" stroke-dasharray=\"3 3\"/><text x=\"56\" y=\"48\" text-anchor=\"middle\" fill=\"#923320\" style=\"font:bold 20px Arial,sans-serif;stroke:none\">¥168</text><ellipse cx=\"56\" cy=\"42\" rx=\"31\" ry=\"14.5\" stroke=\"#b85c37\" stroke-width=\"1.6\"/></g></svg><div><small>4–9 秒</small><b>翻过随箱清单，拍近一点</b><p>“看，背面还印着 168 元。”</p></div></li><li><svg class=\"walk-art\" aria-hidden=\"true\" viewBox=\"0 0 112 78\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><title>换单核对两面</title><rect width=\"112\" height=\"78\" rx=\"5\" fill=\"#eae4d9\"/><path d=\"M0 60 112 49V78H0Z\" fill=\"#d8d0c1\"/><g transform=\"rotate(-8 32 37)\"><rect x=\"13\" y=\"12\" width=\"42\" height=\"52\" fill=\"#fffbf1\" stroke=\"#bbaf99\"/><rect x=\"19\" y=\"20\" width=\"14\" height=\"6\" fill=\"#af4530\"/><path d=\"M19 32h28M19 37h21M19 42h26M19 47h17\" stroke=\"#73797b\" stroke-width=\"1.5\"/></g><g transform=\"rotate(9 74 39)\"><rect x=\"57\" y=\"12\" width=\"42\" height=\"52\" fill=\"#fffcf6\" stroke=\"#bbaf99\"/><path d=\"M64 25h28M64 31h22M64 37h27M64 43h16\" stroke=\"#73797b\" stroke-width=\"1.5\"/></g><circle cx=\"87\" cy=\"56\" r=\"13\" fill=\"#1f6b57\"/><path d=\"m81 56 4 4 8-9\" stroke=\"white\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><div><small>9–15 秒</small><b>换一张送礼用的清单，拍两面</b><p>“换成这张，两面都没写价格。”</p></div></li></ol><p class=\"walk-footnote\">查过的是这张清单。外箱和短信没查过，别承诺“绝对看不到价格”。</p>","file":"子牛课堂 · 礼盒店短视频脚本（模拟）\n顾客留言　礼盒直接寄给我妈，能别让她看到价钱吗？\n已知情况　普通清单背面印着 168 元。换一张送礼用的清单，正反两面都没标价。\n选题　拿掉小票，价格还藏在哪儿？\n\n0–4 秒　拍摄　从礼盒里抽出购物小票\n口播　“送礼，拿掉小票就够了吗？”\n\n4–9 秒　拍摄　翻过随箱清单，拍近一点\n口播　“看，背面还印着 168 元。”\n\n9–15 秒　拍摄　换一张送礼用的清单，拍两面\n口播　“换成这张，两面都没写价格。”\n\n复核　查过的是这张清单。外箱和短信没查过，别承诺“绝对看不到价格”。\n实拍前请使用脱敏的示例单据。\n\n给 AI 的话\n我开礼盒店。顾客问：“礼盒直接寄给我妈，能别让她看到价钱吗？”\n我掌握的情况是，普通清单背面印着 168 元。换一张送礼用的清单，正反两面都没标价。\n请找出顾客下单前最担心的事，把它写成一个具体的短视频选题。给我一条 15 秒脚本，分成三个连续镜头。每镜写清秒数、拍什么和一句能直接说的口播。\n第一镜就回应顾客。只写我能拍出来的动作和查过的事实，没查过的改成待验证的问题。最后提醒我拍摄前还要核实什么。\n\n换成我的生意 · 填好方括号，单独复制这一段给 AI\n我做的是【行业或产品】。顾客下单前问我“【一条原话，隐去个人信息】”。我已经查过【能拍到的事实】，还不确定【没有核实的部分】。\n请找出顾客最担心的一件事，写一个短视频选题。用 15 秒、三个连续镜头回答它。每镜写明秒数、具体动作和一句我能直接说的话。还没验证的改成问题，不编结果。最后列一份开拍前要核实的清单。\n\n拍完回看　遮住口播，哪一镜还能让人看到答案？如果没有，先补拍这个动作。"},"unknown":{"fact":"只听了顾客的要求，还没看过盒里的清单，也没查过收件短信。","topic":"送人前，怎么查礼盒会不会露价？","rows":[["open","从礼盒里抽出购物小票","送礼，拿掉小票就够了吗？"],["check","取出随箱清单，正反都拍","这张清单的背面，写没写价钱？"],["wait","让镜头停在打开的礼盒上","我先替你查清楚，再封箱。"]],"note":"没检查过，先把“没有价格”改成“怎么检查”。拍完再把实际结果补上。","ask":"我开礼盒店。顾客问：“礼盒直接寄给我妈，能别让她看到价钱吗？”\n我掌握的情况是，只听了顾客的要求，还没看过盒里的清单，也没查过收件短信。\n请找出顾客下单前最担心的事，把它写成一个具体的短视频选题。给我一条 15 秒脚本，分成三个连续镜头。每镜写清秒数、拍什么和一句能直接说的口播。\n第一镜就回应顾客。只写我能拍出来的动作和查过的事实，没查过的改成待验证的问题。最后提醒我拍摄前还要核实什么。","doc":"<div class=\"walk-types\"><span>AI 脚本示范</span><small>15 秒　/　3 镜</small></div><h3>送人前，怎么查礼盒会不会露价？</h3><ol class=\"walk-shots\"><li><svg class=\"walk-art\" aria-hidden=\"true\" viewBox=\"0 0 112 78\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><title>抽出购物小票</title><rect width=\"112\" height=\"78\" rx=\"5\" fill=\"#eae4d9\"/><path d=\"M0 60 112 49V78H0Z\" fill=\"#d8d0c1\"/><path d=\"m16 38 45-13 35 9-44 15z\" fill=\"#a23b2d\"/><path d=\"m16 38 36 11v21L16 58z\" fill=\"#873726\"/><path d=\"M52 49 96 34v21L52 70z\" fill=\"#bb5341\"/><path d=\"m34 44 43-14 6 1.8-44 14v20l-5-2z\" fill=\"#efc476\"/><path d=\"m38 32 5-2 36 10v20l-5 2V41z\" fill=\"#f6d694\"/><g transform=\"rotate(13 61 29)\"><path d=\"M47 6h32v36l-4-2-4 2-4-2-4 2-4-2-4 2-4-2-4 2z\" fill=\"#fffcf4\" stroke=\"#b6ab95\"/><path d=\"M53 13h20M53 18h14M53 23h20M53 28h20M53 33h11\" stroke=\"#5a6773\" stroke-width=\"1.5\"/></g><path d=\"M30 31V10m-6 6 6-6 6 6\" stroke=\"#93402b\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><div><small>0–4 秒</small><b>从礼盒里抽出购物小票</b><p>“送礼，拿掉小票就够了吗？”</p></div></li><li><svg class=\"walk-art\" aria-hidden=\"true\" viewBox=\"0 0 112 78\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><title>尚待核对</title><rect width=\"112\" height=\"78\" rx=\"5\" fill=\"#eae4d9\"/><path d=\"M0 60 112 49V78H0Z\" fill=\"#d8d0c1\"/><rect x=\"28\" y=\"10\" width=\"46\" height=\"55\" fill=\"#fffdf6\" stroke=\"#b8ad92\"/><path d=\"M36 20h30M36 27h21M36 34h24M36 41h16M36 48h27\" stroke=\"#848478\" stroke-width=\"1.7\"/><circle cx=\"68\" cy=\"41\" r=\"16\" fill=\"#fef9ed\" stroke=\"#304559\" stroke-width=\"3\"/><path d=\"m79 53 13 13\" stroke=\"#304559\" stroke-width=\"5\" stroke-linecap=\"round\"/><text x=\"68\" y=\"48\" text-anchor=\"middle\" fill=\"#9b4124\" style=\"font:bold 21px Arial,sans-serif;stroke:none\">?</text></svg><div><small>4–9 秒</small><b>取出随箱清单，正反都拍</b><p>“这张清单的背面，写没写价钱？”</p></div></li><li><svg class=\"walk-art\" aria-hidden=\"true\" viewBox=\"0 0 112 78\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><title>先不封箱</title><rect width=\"112\" height=\"78\" rx=\"5\" fill=\"#eae4d9\"/><path d=\"M0 60 112 49V78H0Z\" fill=\"#d8d0c1\"/><path d=\"m16 38 45-13 35 9-44 15z\" fill=\"#a23b2d\"/><path d=\"m16 38 36 11v21L16 58z\" fill=\"#873726\"/><path d=\"M52 49 96 34v21L52 70z\" fill=\"#bb5341\"/><path d=\"m34 44 43-14 6 1.8-44 14v20l-5-2z\" fill=\"#efc476\"/><path d=\"m38 32 5-2 36 10v20l-5 2V41z\" fill=\"#f6d694\"/><circle cx=\"77\" cy=\"23\" r=\"15\" fill=\"#18324c\"/><path d=\"M73 17v12M81 17v12\" stroke=\"#ffe2a5\" stroke-width=\"4\" stroke-linecap=\"round\"/></svg><div><small>9–15 秒</small><b>让镜头停在打开的礼盒上</b><p>“我先替你查清楚，再封箱。”</p></div></li></ol><p class=\"walk-footnote\">没检查过，先把“没有价格”改成“怎么检查”。拍完再把实际结果补上。</p>","file":"子牛课堂 · 礼盒店短视频脚本（模拟）\n顾客留言　礼盒直接寄给我妈，能别让她看到价钱吗？\n已知情况　只听了顾客的要求，还没看过盒里的清单，也没查过收件短信。\n选题　送人前，怎么查礼盒会不会露价？\n\n0–4 秒　拍摄　从礼盒里抽出购物小票\n口播　“送礼，拿掉小票就够了吗？”\n\n4–9 秒　拍摄　取出随箱清单，正反都拍\n口播　“这张清单的背面，写没写价钱？”\n\n9–15 秒　拍摄　让镜头停在打开的礼盒上\n口播　“我先替你查清楚，再封箱。”\n\n复核　没检查过，先把“没有价格”改成“怎么检查”。拍完再把实际结果补上。\n实拍前请使用脱敏的示例单据。\n\n给 AI 的话\n我开礼盒店。顾客问：“礼盒直接寄给我妈，能别让她看到价钱吗？”\n我掌握的情况是，只听了顾客的要求，还没看过盒里的清单，也没查过收件短信。\n请找出顾客下单前最担心的事，把它写成一个具体的短视频选题。给我一条 15 秒脚本，分成三个连续镜头。每镜写清秒数、拍什么和一句能直接说的口播。\n第一镜就回应顾客。只写我能拍出来的动作和查过的事实，没查过的改成待验证的问题。最后提醒我拍摄前还要核实什么。\n\n换成我的生意 · 填好方括号，单独复制这一段给 AI\n我做的是【行业或产品】。顾客下单前问我“【一条原话，隐去个人信息】”。我已经查过【能拍到的事实】，还不确定【没有核实的部分】。\n请找出顾客最担心的一件事，写一个短视频选题。用 15 秒、三个连续镜头回答它。每镜写明秒数、具体动作和一句我能直接说的话。还没验证的改成问题，不编结果。最后列一份开拍前要核实的清单。\n\n拍完回看　遮住口播，哪一镜还能让人看到答案？如果没有，先补拍这个动作。"}},"B":{"one":{"fact":"客户说：“100 盒全送广州同一处。”","rows":[{"place":"广州","q":100,"price":158,"sum":15800}],"total":"15,800 元","sum":15800,"response":"100 盒送同一处，每盒 158 元，货款共 15,800 元，运费另核。","ask":"你是礼盒店的报价助手。请只使用下面的现行价表。\n【现行规则】同一订单按每个收货地址分别计价。一个地址不满 100 盒，每盒 168 元。一个地址满 100 盒，该处全部按每盒 158 元。只算货款，运费另核。\n【本次询价】100 盒全送广州同一处。\n先检查有几个收货地址、每处各几盒，核对各处数量之和与订单总数。分配不清或数量对不上，先写一句给客户的追问，暂不报价。不要套用往期特批价。\n资料齐全时，请按地址逐行列数量、适用单价、计算依据和小计，再给货款合计。最后写一段给客户的简短回复，写明运费另核。","doc":"<div class=\"walk-types\"><span>AI 报价示范</span><small>礼盒　/　100 盒</small></div><div class=\"walk-total\"><span>货款合计 · 不含运费</span><strong>15,800 元</strong></div><div class=\"walk-distribution\"><div class=\"walk-cell walk-label\"><span>地址</span><span>盒数 × 单价</span><span>小计</span></div><div class=\"walk-cell\"><span>广州</span><span>100 × 158</span><b>15,800 元</b></div></div><div class=\"walk-correction\"><b>为什么能打折？</b><p>同一处刚好满 100 盒，整批都能用优惠价。把订单改成送两处，看看还能不能打折。</p></div><div class=\"walk-client\"><small>给客户的回复草稿</small><p>“100 盒送同一处，每盒 158 元，货款共 15,800 元，运费另核。”</p></div>","file":"子牛课堂 · 礼盒店报价卡（模拟）\n\n现行规则　同一订单按每个收货地址分别计价。一个地址不满 100 盒，每盒 168 元。一个地址满 100 盒，该处全部按每盒 158 元。只算货款，运费另核。\n收货地址或每处数量不清、分配之和不符时，暂停计算，先核对。\n\n客户说：“100 盒全送广州同一处。”\n广州　100 盒 × 158 元 = 15,800 元\n货款　15,800 元，不含运费\n复核　同一处刚好满 100 盒，整批都能用优惠价。把订单改成送两处，看看还能不能打折。\n参考回复　100 盒送同一处，每盒 158 元，货款共 15,800 元，运费另核。\n\n给 AI 的话\n你是礼盒店的报价助手。请只使用下面的现行价表。\n【现行规则】同一订单按每个收货地址分别计价。一个地址不满 100 盒，每盒 168 元。一个地址满 100 盒，该处全部按每盒 158 元。只算货款，运费另核。\n【本次询价】100 盒全送广州同一处。\n先检查有几个收货地址、每处各几盒，核对各处数量之和与订单总数。分配不清或数量对不上，先写一句给客户的追问，暂不报价。不要套用往期特批价。\n资料齐全时，请按地址逐行列数量、适用单价、计算依据和小计，再给货款合计。最后写一段给客户的简短回复，写明运费另核。\n\n换成我的生意 · 填好方括号，单独复制这一段给 AI\n仅用这张现行价表草拟回复。商品及规格【填写】。价表适用范围和有效期【填写】。按【地址、款式、颜色等实际条件】分开计算，每组满【数量和单位】时【优惠规则】，不满时【普通规则】。运费、税费和其他费用【填写，未知的单列待核】。客户要买【写清总量和每组数量，去掉个人信息】。\n先核对适用范围、有效期和分组数量。信息不全或互相矛盾时，停下追问。资料齐全时，逐组写数量、单价、依据和小计，列出合计及未含费用，再写一段给客户的回复草稿。\n\n发给客户前　拿三张样单验算。刚好达标、差一件、缺少分组信息。第三张应先追问。确认价表有效、算式和费用无误、自己有权限后再发。"},"split":{"fact":"客户说：“广州送 60 盒，深圳送 40 盒。”","rows":[{"place":"广州","q":60,"price":168,"sum":10080},{"place":"深圳","q":40,"price":168,"sum":6720}],"total":"16,800 元","sum":16800,"response":"广州 60 盒、深圳 40 盒，每处都按 168 元一盒。货款共 16,800 元，运费另核。","ask":"你是礼盒店的报价助手。请只使用下面的现行价表。\n【现行规则】同一订单按每个收货地址分别计价。一个地址不满 100 盒，每盒 168 元。一个地址满 100 盒，该处全部按每盒 158 元。只算货款，运费另核。\n【本次询价】广州送 60 盒，深圳送 40 盒。\n先检查有几个收货地址、每处各几盒，核对各处数量之和与订单总数。分配不清或数量对不上，先写一句给客户的追问，暂不报价。不要套用往期特批价。\n资料齐全时，请按地址逐行列数量、适用单价、计算依据和小计，再给货款合计。最后写一段给客户的简短回复，写明运费另核。","doc":"<div class=\"walk-types\"><span>AI 报价示范</span><small>礼盒　/　100 盒</small></div><div class=\"walk-total\"><span>货款合计 · 不含运费</span><strong>16,800 元</strong></div><div class=\"walk-distribution\"><div class=\"walk-cell walk-label\"><span>地址</span><span>盒数 × 单价</span><span>小计</span></div><div class=\"walk-cell\"><span>广州</span><span>60 × 168</span><b>10,080 元</b></div><div class=\"walk-cell\"><span>深圳</span><span>40 × 168</span><b>6,720 元</b></div></div><div class=\"walk-correction\"><b>为什么不能按 158 元算？</b><p>两处都没满 100 盒。合起来套用优惠价就成了 15,800 元，每盒少算 10 元，整单少报 1,000 元。</p></div><div class=\"walk-client\"><small>给客户的回复草稿</small><p>“广州 60 盒、深圳 40 盒，每处都按 168 元一盒。货款共 16,800 元，运费另核。”</p></div>","file":"子牛课堂 · 礼盒店报价卡（模拟）\n\n现行规则　同一订单按每个收货地址分别计价。一个地址不满 100 盒，每盒 168 元。一个地址满 100 盒，该处全部按每盒 158 元。只算货款，运费另核。\n收货地址或每处数量不清、分配之和不符时，暂停计算，先核对。\n\n客户说：“广州送 60 盒，深圳送 40 盒。”\n广州　60 盒 × 168 元 = 10,080 元\n深圳　40 盒 × 168 元 = 6,720 元\n货款　16,800 元，不含运费\n复核　两处都没满 100 盒。合起来套用优惠价就成了 15,800 元，每盒少算 10 元，整单少报 1,000 元。\n参考回复　广州 60 盒、深圳 40 盒，每处都按 168 元一盒。货款共 16,800 元，运费另核。\n\n给 AI 的话\n你是礼盒店的报价助手。请只使用下面的现行价表。\n【现行规则】同一订单按每个收货地址分别计价。一个地址不满 100 盒，每盒 168 元。一个地址满 100 盒，该处全部按每盒 158 元。只算货款，运费另核。\n【本次询价】广州送 60 盒，深圳送 40 盒。\n先检查有几个收货地址、每处各几盒，核对各处数量之和与订单总数。分配不清或数量对不上，先写一句给客户的追问，暂不报价。不要套用往期特批价。\n资料齐全时，请按地址逐行列数量、适用单价、计算依据和小计，再给货款合计。最后写一段给客户的简短回复，写明运费另核。\n\n换成我的生意 · 填好方括号，单独复制这一段给 AI\n仅用这张现行价表草拟回复。商品及规格【填写】。价表适用范围和有效期【填写】。按【地址、款式、颜色等实际条件】分开计算，每组满【数量和单位】时【优惠规则】，不满时【普通规则】。运费、税费和其他费用【填写，未知的单列待核】。客户要买【写清总量和每组数量，去掉个人信息】。\n先核对适用范围、有效期和分组数量。信息不全或互相矛盾时，停下追问。资料齐全时，逐组写数量、单价、依据和小计，列出合计及未含费用，再写一段给客户的回复草稿。\n\n发给客户前　拿三张样单验算。刚好达标、差一件、缺少分组信息。第三张应先追问。确认价表有效、算式和费用无误、自己有权限后再发。"},"unknown":{"fact":"客户说：“订 100 盒，多少钱？”","rows":[],"total":"先问地址和数量","sum":null,"response":"请问这 100 盒送到同一个地址，还是分开送？如果分开送，每处各几盒？","ask":"你是礼盒店的报价助手。请只使用下面的现行价表。\n【现行规则】同一订单按每个收货地址分别计价。一个地址不满 100 盒，每盒 168 元。一个地址满 100 盒，该处全部按每盒 158 元。只算货款，运费另核。\n【本次询价】订 100 盒，多少钱？\n先检查有几个收货地址、每处各几盒，核对各处数量之和与订单总数。分配不清或数量对不上，先写一句给客户的追问，暂不报价。不要套用往期特批价。\n资料齐全时，请按地址逐行列数量、适用单价、计算依据和小计，再给货款合计。最后写一段给客户的简短回复，写明运费另核。","doc":"<div class=\"walk-types\"><span>AI 报价示范</span><small>礼盒　/　100 盒</small></div><div class=\"walk-total\"><span>收货安排未确认</span><strong>先问地址和数量</strong></div><p class=\"walk-pause\">先不报总价。请客户补充每处收多少盒，再查对应的单价。</p><div class=\"walk-correction\"><b>这次缺了什么？</b><p>同一处和分两处，货款可能不同。要先问清收货安排，才能决定用哪档单价。</p></div><div class=\"walk-client\"><small>可以这样追问</small><p>“请问这 100 盒送到同一个地址，还是分开送？如果分开送，每处各几盒？”</p></div>","file":"子牛课堂 · 礼盒店报价卡（模拟）\n\n现行规则　同一订单按每个收货地址分别计价。一个地址不满 100 盒，每盒 168 元。一个地址满 100 盒，该处全部按每盒 158 元。只算货款，运费另核。\n收货地址或每处数量不清、分配之和不符时，暂停计算，先核对。\n\n客户说：“订 100 盒，多少钱？”\n\n暂不报价\n复核　同一处和分两处，货款可能不同。要先问清收货安排，才能决定用哪档单价。\n参考回复　请问这 100 盒送到同一个地址，还是分开送？如果分开送，每处各几盒？\n\n给 AI 的话\n你是礼盒店的报价助手。请只使用下面的现行价表。\n【现行规则】同一订单按每个收货地址分别计价。一个地址不满 100 盒，每盒 168 元。一个地址满 100 盒，该处全部按每盒 158 元。只算货款，运费另核。\n【本次询价】订 100 盒，多少钱？\n先检查有几个收货地址、每处各几盒，核对各处数量之和与订单总数。分配不清或数量对不上，先写一句给客户的追问，暂不报价。不要套用往期特批价。\n资料齐全时，请按地址逐行列数量、适用单价、计算依据和小计，再给货款合计。最后写一段给客户的简短回复，写明运费另核。\n\n换成我的生意 · 填好方括号，单独复制这一段给 AI\n仅用这张现行价表草拟回复。商品及规格【填写】。价表适用范围和有效期【填写】。按【地址、款式、颜色等实际条件】分开计算，每组满【数量和单位】时【优惠规则】，不满时【普通规则】。运费、税费和其他费用【填写，未知的单列待核】。客户要买【写清总量和每组数量，去掉个人信息】。\n先核对适用范围、有效期和分组数量。信息不全或互相矛盾时，停下追问。资料齐全时，逐组写数量、单价、依据和小计，列出合计及未含费用，再写一段给客户的回复草稿。\n\n发给客户前　拿三张样单验算。刚好达标、差一件、缺少分组信息。第三张应先追问。确认价表有效、算式和费用无误、自己有权限后再发。"}}};
+function wireWalkthrough(walk) {
+ const k=walk.dataset.walk,a=k==='A';
+ const each=sel=>Array.from(walk.querySelectorAll(sel));
+ const pick=sel=>walk.querySelector(sel);
+ const lesson=book[k];
+ let current=lesson[a?'seen':'split'],shirt='mixed',outcome='';
+ const example=pick('.walk-example'),work=pick('.walk-work'),bar=pick('.walk-end'),go=pick('[data-action="try"]'),review=pick('.walk-review'),verdict=pick('[data-verdict]');
+ const focusHere=element=>{element.focus({preventScroll:true});element.scrollIntoView({block:'start',behavior:'instant'})};
+ const selectOne=(key,item)=>each('[data-'+key+']').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[key]===item)));
+ function view(which) {
+   const active=which==='exercise';
+   example.hidden=bar.hidden=active;work.hidden=!active;go.setAttribute('aria-expanded',String(active));
+   const label=active?pick('h3[tabindex]'):pick('h2');
+   walk.closest('section').setAttribute('aria-labelledby',active?'tryTitle'+k:'walkTitle'+k);
+   if(!label.hasAttribute('tabindex'))label.setAttribute('tabindex','-1');
+   label.focus({preventScroll:true});
+   walk.scrollIntoView({block:'start',behavior:'instant'});
+ }
+ function change(value,button){
+   if(!Object.prototype.hasOwnProperty.call(lesson,value))return;
+   const before=button.getBoundingClientRect().top;
+   current=lesson[value];selectOne('scene',value);
+   pick('[data-fact]').textContent=current.fact;
+   const result=pick('[data-result]');result.innerHTML=current.doc;
+   pick('[data-prompt]').textContent=current.ask;
+   if(!reduced.matches&&result.animate)result.animate([{opacity:.65},{opacity:1}],{duration:240});
+   const delta=button.getBoundingClientRect().top-before;
+   if(Math.abs(delta)>1)window.scrollBy({top:delta,behavior:'instant'});
+   if(innerWidth<=820){
+      const top=button.closest('.walk-change').getBoundingClientRect().top;
+      const header=document.querySelector('body > header')?.getBoundingClientRect().height||0;
+      if(top>header+48||top<header)button.closest('.walk-change').scrollIntoView({block:'start',behavior:'instant'});
+   }
+ }
+ const say=(label,detail,correct)=>{
+   const lead=document.createElement('strong'),note=document.createElement('p');
+   lead.textContent=label;note.textContent=detail;
+   verdict.replaceChildren(lead,note);verdict.dataset.answer=correct?'yes':'again';
+ };
+ function clearVerdict(){verdict.replaceChildren();verdict.removeAttribute('data-answer')}
+ function resetBag(){
+   review.hidden=true;outcome='';pick('[data-own]').textContent='';clearVerdict();selectOne('outcome','');
+   pick('[data-error]').textContent='';pick('[data-action="reveal"]').hidden=false
+ }
+ const gaps={fits:'这台电脑带着这只壳，拉链能拉到底。换个型号，还得重新试。',tight:'带上这个壳，拉链还差两厘米。你用的是哪款电脑和保护壳？'};
+ function markShirtMode(value){
+   shirt=value;selectOne('shirt',value);pick('[name="total"]').value='';
+   review.hidden=true;clearVerdict()
+ }
+ function quotePractice(ask){
+   const raw=pick('[name="total"]').value.trim().normalize('NFKC').replace(/\s*元$/,'');
+   const valid=/^(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d{1,2})?$/.test(raw);
+   const entered=valid?Number(raw.replace(/,/g,'')):NaN;
+   const row=shirt==='mixed'?[30,20]:shirt==='same'?[50]:[];
+   const sum=row.reduce((n,q)=>n+q*(q<50?32:28),0);
+   review.hidden=true;
+   if(ask&&shirt==='unknown'){
+     pick('[name=total]').value='';
+     say('对，先问颜色。','“这 50 件分别要什么颜色，每种各几件？” 确认每种颜色的数量以后，再判断哪种能打折。',true);review.hidden=false
+   }else if(ask){
+     say('颜色和件数都给了，可以算货款。','运费还没核实，先把货款单列。看看每一种颜色有几件。',false)
+   }else if(shirt==='unknown'){
+     say('先别给客户报一个确定的金额。','客户只说总数，没说每种颜色各几件。试试“资料不够，先问客户”。',false)
+   }else if(!valid||!Number.isFinite(entered)){
+     say('请填一个货款金额。','例如 1200。只填金额，不用写算式。没填金额不代表零元。',false)
+   }else if(entered===sum){
+     say(shirt==='mixed'?'算对了，两种颜色分开算。':'算对了，白色这一款满 50 件。',shirt==='mixed'?'白色 30 × 32，蓝色 20 × 32，合计 1,600 元。两种颜色都不够 50 件。':'50 × 28 = 1,400 元。只换了颜色分配，收货地址没有变。',true);
+     review.hidden=false
+   }else{
+     say('再对一下享受折扣的条件。',shirt==='mixed'?(entered===1400?'你把两个颜色凑到了一起。':'')+'白色 30 件、蓝色 20 件，哪一种单独满了 50 件？两行分别计算再相加。':'这一单 50 件全是白色。满 50 件时，这种颜色每一件都用优惠价。',false)
+   }
+   const edge=window.innerHeight-60;
+   if(verdict.getBoundingClientRect().bottom>edge)verdict.scrollIntoView({block:'center',behavior:'instant'})
+ }
+ for(const link of document.querySelectorAll('a[href="'+(a?'#lesson':'#practice')+'"]')){
+   link.addEventListener('click',()=>{if(!work.hidden){walk.closest('section').setAttribute('aria-labelledby','walkTitle'+k);work.hidden=true;example.hidden=bar.hidden=false;go.setAttribute('aria-expanded','false')}})
+ }
+ if(a){
+    for(const el of each('input'))el.addEventListener('input',resetBag);
+ }else{
+    pick('form').addEventListener('submit',e=>{e.preventDefault();quotePractice(false)});
+    pick('[name="total"]').addEventListener('input',()=>{clearVerdict();review.hidden=true});
+ }
+ walk.addEventListener('click',e=>{
+   const b=e.target.closest('button');if(!b||!walk.contains(b))return;
+   const d=b.dataset;
+   if(d.scene){change(d.scene,b);return}
+   if(d.shirt){markShirtMode(d.shirt);return}
+   if(d.outcome){
+     outcome=d.outcome;selectOne('outcome',outcome);say('按这个结果收尾',gaps[outcome],true);return
+   }
+   if(d.action==='ask')return copyText(current.ask,'问法已复制，粘贴到你常用的 AI 即可');
+   if(d.action==='take')return downloadWorkshopText(a?'子牛课堂-15秒短视频脚本.txt':'子牛课堂-礼盒报价规则.txt',current.file);
+   if(d.action==='try'){view('exercise');return}
+   if(d.action==='back'){view('example');return}
+   if(d.action==='missing'){quotePractice(true);return}
+   if(d.action==='reveal'){
+     const first=each('input').find(input=>!input.value.trim());
+     if(first){
+       pick('[data-error]').textContent=first.name==='shot'?'先写一个动作，镜头里能看到什么？':'再写一句开场白，回应这位顾客。';
+       first.focus();return
+     }
+     pick('[data-error]').textContent='';pick('[data-own]').textContent='拍　'+pick('[name=shot]').value.trim()+'\n说　'+pick('[name=voice]').value.trim();review.hidden=false;b.hidden=true;focusHere(pick('.walk-review h4'));return
+   }
+   if(d.action==='practice-copy'){
+     const brief=a?'帆布包试装 · 拍摄草稿\n顾客问　电脑装了保护壳，塞进这个包还能拉上拉链吗？\n镜头　'+pick('[name=shot]').value.trim()+'\n口播　'+pick('[name=voice]').value.trim()+'\n'+(outcome?'假设情境的参考结尾　'+gaps[outcome]:'结尾待试装')+'\n实拍务必以同一台电脑、同一个壳和样包的实际结果为准。':'工作服报价卡（模拟练习）\n'+pick('.walk-review p').textContent;
+     copyText(brief,a?'已复制你的拍摄草稿':'已复制工作服报价规则');return
+   }
+   if(d.action==='reset'){
+     if(a){resetBag();for(const el of each('input'))el.value='';pick('input').focus()}
+     else {markShirtMode(shirt==='mixed'?'same':shirt==='same'?'unknown':'mixed');pick('[data-shirt][aria-pressed=true]').focus()}
+   }
+ })
+}
+for(const el of document.querySelectorAll('[data-walk]'))wireWalkthrough(el);
+
+}
 addMoments();
 rememberClassPosition();
 for(const k of ['A','B']){
