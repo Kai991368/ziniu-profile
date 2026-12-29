@@ -38,10 +38,8 @@ function localMovieLink(anchor,f){
 const videoURL=f=>live?canonical+'#watch-'+f.id:(previewOnly(f)?canonical:canonical+fileOf(f));
 const motion=element=>{if(!reduced.matches && element.animate)element.animate([{opacity:0,transform:'translateY(9px)'},{opacity:1,transform:'none'}],{duration:430,easing:'ease-out'})};
 function select(buttons,chosen){buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===chosen)))}
-let classroomScrollUntil=0;
 function jump(el){
  const instant=reduced.matches||document.documentElement.classList.contains('zn-arriving');
- if(!instant&&el.closest('.zn-course'))classroomScrollUntil=performance.now()+1350;
  el.scrollIntoView({block:'start',behavior:instant?'instant':'smooth'})
 }
 function bindSet(query,fn){
@@ -76,11 +74,11 @@ function track(){
  const y=scrollY,limit=document.documentElement.scrollHeight-innerHeight;
  const active=nav.filter(a=>$(a.hash).getBoundingClientRect().top<innerHeight*.36).pop();
  const atEnd=$('#contact').getBoundingClientRect().top<innerHeight*.84;
- const working=$('#lesson').getBoundingClientRect().top<innerHeight*.84&&$('#speech').getBoundingClientRect().bottom>innerHeight*.28;
+ const speech=$('#speech').getBoundingClientRect(),watching=speech.top<innerHeight*.84&&speech.bottom>innerHeight*.28;
  const looking=$('.trail').getBoundingClientRect().top<innerHeight*.84&&$('.trail').getBoundingClientRect().bottom>innerHeight*.22;
  nav.forEach(a=>{const chosen=a===active&&!atEnd;a.classList.toggle('on',chosen);if(chosen)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
  $('.progress').style.transform='scaleX('+Math.min(1,Math.max(0,y/Math.max(1,limit)))+')';
- $('.mobileTools').classList.toggle('show',y>home.offsetHeight*.8&&!atEnd&&!working&&!looking);
+ $('.mobileTools').classList.toggle('show',y>home.offsetHeight*.8&&!atEnd&&!watching&&!looking);
  ticking=false
 }
 function scrollEvent(){if(!ticking){ticking=true;requestAnimationFrame(track)}}
@@ -238,7 +236,7 @@ for(const link of all('a[href="#stage"]'))link.addEventListener('click',()=>filt
 function show(kind,html){
  sequence++;albumIndex=-1;halt();modal.className=kind;
  viewer.innerHTML=html;
- modal.setAttribute('aria-label',viewer.querySelector('h3')?.textContent||viewer.querySelector('img')?.alt||({movie:'视频播放',roughcut:'分镜预演',photo:'照片浏览',poster:'保存图片'}[kind]||'查看内容'));
+ modal.setAttribute('aria-label',viewer.querySelector('h3')?.textContent||viewer.querySelector('img')?.alt||({movie:'视频播放',photo:'照片浏览',poster:'保存图片'}[kind]||'查看内容'));
  if(!modal.open)modal.showModal();
  viewer.scrollTop=0;viewer.scrollLeft=0;
 }
@@ -344,18 +342,17 @@ async function copyText(value,success='复制成功'){
 function copyItem(type,id){
  const out={
   phone:['13611401368','已复制联系号码'],site:[canonical,'已复制官网链接'],
-  gallery:[canonical+'#stage','已复制培训现场相册链接'],guangzhou:[canonical+'#guangzhou','已复制广州市人事服务中心授课链接'],firstClass:[canonical+'#lesson','已复制第一课链接'],secondClass:[canonical+'#practice','已复制第二课链接'],
+  gallery:[canonical+'#stage','已复制培训现场相册链接'],guangzhou:[canonical+'#guangzhou','已复制广州市人事服务中心授课链接'],
   idea:[thoughts[thought][0]+'\n'+thoughts[thought][1]+'\n子牛的 AI 课堂 · 观点整理\n'+canonical+(live?'#ideas-'+(thought+1):''),'已复制观点与官网链接'],
  };
  if(type==='video'){const f=videoById(id);return copyText(videoURL(f),live?'已复制本片观看链接':'已复制现有官网的视频直链')}
  return copyText(...out[type])
 }
 function sharing(){
- const note=live?'手机和电脑共用一个网址。可分享整站，也可直接发一堂课或现场相册。':'本机预览仅在这台电脑上可见。复制的网址和海报二维码会打开原公开站，不能访问本机新版。';
- const lessonLink=live?'<button data-copy="gallery">'+icon('picture')+'培训现场 · 30 张照片</button><button data-copy="firstClass">'+icon('share')+'第一课 · AI 选题与脚本</button><button data-copy="secondClass">'+icon('share')+'第二课 · 企业知识库与报价</button>':'';
- show('small','<h3>分享与名片</h3><p>'+note+'</p><div class="dialogActions"><button data-copy="site">'+icon('copy')+'复制官网网址</button>'+lessonLink+(live&&$('#toolsA')?.open?'<button id="classLink">'+icon('share')+'分享这组课堂尺寸</button>':'')+'<button data-poster="card">'+icon('picture')+'生成个人名片</button><button data-poster="thought">'+icon('picture')+'保存课堂观点海报</button><button data-poster="lesson">'+icon('picture')+'保存课堂户型对比图</button><button data-photo="website">'+icon('share')+'查看官网二维码</button></div>');
+ const note=live?'手机和电脑共用一个网址。可分享整个官网，也可单独分享培训相册。':'本机预览仅在这台电脑上可见。分享链接和名片二维码指向公开官网。';
+ const galleryLink=live?'<button data-copy="gallery">'+icon('picture')+'培训现场 · 30 张照片</button>':'';
+ show('small','<h3>分享与名片</h3><p>'+note+'</p><div class="dialogActions"><button data-copy="site">'+icon('copy')+'复制官网网址</button>'+galleryLink+'<button data-poster="card">'+icon('picture')+'生成个人名片</button><button data-poster="thought">'+icon('picture')+'保存课堂观点海报</button><button data-photo="website">'+icon('share')+'查看官网二维码</button></div>');
 
- if(live&&$('#classLink'))$('#classLink').onclick=()=>copyText(canonical+'#room-'+example.wall+'-'+(example.reserve?1:0),'已复制带尺寸的课堂链接')
 }
 let assetLoad;
 function loadPosters(){
@@ -365,14 +362,13 @@ function loadPosters(){
  return assetLoad
 }
 async function poster(kind){
- if(kind==='lesson')return shareRoomChart();
  show('small','<p role="status">正在排版…</p>');
  const request=sequence;
  try{
  await loadPosters();
  const c=document.createElement('canvas');c.width=1080;c.height=1540;const g=c.getContext('2d');
  const img=async key=>{const el=new Image();el.src=window.posterAssets[key];await el.decode();return el};
- const [photo,qr]=await Promise.all([img(kind==='card'?'P043':kind==='lesson'?'P037':['P037','P047','P038'][thought]),img('website')]);
+ const [photo,qr]=await Promise.all([img(kind==='card'?'P043':['P037','P047','P038'][thought]),img('website')]);
  if(sequence!==request)return;
  function box(color,x,y,w,h){g.fillStyle=color;g.fillRect(x,y,w,h)}
  const cn='"Microsoft YaHei","PingFang SC",sans-serif',serif='"Songti SC","STZhongsong","SimSun",serif';
@@ -396,7 +392,7 @@ async function poster(kind){
  const tint=g.createLinearGradient(0,ph*.39,0,ph);
  tint.addColorStop(0,'rgba(5,20,36,0)');tint.addColorStop(1,navy);box(tint,0,0,1080,ph);
  line('子牛',76,ph-59,83,'#fff',true,serif);line('ZI  NIU',285,ph-58,35,sand,false,'Georgia');
- line(kind==='card'?'AI 实战导师　/　企业经营者':kind==='lesson'?'AI 课堂　/　模拟练习':'子牛说　/　课堂观点整理',614,ph-59,32,sand);
+ line(kind==='card'?'AI 实战导师　/　企业经营者':'子牛说　/　课堂观点整理',614,ph-59,32,sand);
  box('#bd985b',80,ph+62,77,5);
  if(kind==='card'){
   line('让 AI 时代，属于每一个普通人',80,ph+171,60,navy,true,serif);
@@ -412,7 +408,7 @@ async function poster(kind){
  line(kind==='card'?'136 1140 1368':'让 AI 时代，属于每一个普通人',80,1440,kind==='card'?61:38,'#fff',false,kind==='card'?'Georgia':serif);
  g.imageSmoothingEnabled=false;g.drawImage(qr,780,1273,224,224);
  const png=c.toDataURL('image/png');
- const title={card:'子牛个人名片',thought:'子牛课堂观点',lesson:'子牛课堂练习'}[kind];
+ const title={card:'子牛个人名片',thought:'子牛课堂观点'}[kind];
  show('poster','<img alt="'+title+'"><div class="posterControls"><a download="'+title+'.png">保存图片</a><button data-copy="site">复制官网链接</button></div><p>手机可长按图片保存，扫码进入官网。</p>');
  viewer.querySelector('img').src=png;viewer.querySelector('a').href=png;
  }catch{
@@ -438,9 +434,7 @@ document.addEventListener('click',e=>{
 });
 function route(){
  const hash=location.hash;
- if(modal.open)classroomScrollUntil=performance.now()+1350;
- if(performance.now()<classroomScrollUntil&&['#home','#about','#lesson','#practice','#speech','#stage','#honor','#ideas','#videos','#contact'].includes(hash)){
-  classroomScrollUntil=0;
+ if(modal.open&&['#home','#about','#speech','#stage','#honor','#ideas','#videos','#contact'].includes(hash)){
   requestAnimationFrame(()=>{if(location.hash===hash&&!modal.open)$(hash)?.scrollIntoView({block:'start',behavior:'instant'})});
  }
  const match=hash.match(/^#watch-([0-9]+)$/);
@@ -452,14 +446,8 @@ function route(){
     requestAnimationFrame(()=>{if(location.hash===hash&&!modal.open)$('#guangzhou').scrollIntoView({block:'start',behavior:'instant'})});
  }
  if(hash==='#book'){pickStory(3);jump($('.trail'))}
- const roomLink=hash.match(/^#room-(\d{3})-([01])$/);
- if(roomLink&&+roomLink[1]>=310&&+roomLink[1]<=430&&+roomLink[1]%5===0){
-   $('#advancedA').open=true;$('#toolsA').open=true;wall.value=roomLink[1];curtain.checked=roomLink[2]==='1';paintRoom();choosePanel(0);jump($('.plan'))
- }
  if(/^#ideas-[123]$/.test(hash)){pickThought(+hash.slice(-1)-1);jump($('#ideas'))}
  if(hash==='#deal')jump($('#speech'));
- if(hash==='#lesson-1')jump($('#lesson'));
- if(hash==='#lesson-2')jump($('#practice'));
  if(hash==='#mentor'){if(!$('#story [data-photo=P032]'))pickStory(2);jump($('.trail'))}
 }
 document.addEventListener('click',e=>{
@@ -479,3 +467,59 @@ if(!live){
  $('.codes [data-copy="site"]').textContent='原官网 · 复制';
  $('.codes [data-photo="website"] img').alt='放大原公开站二维码';
 }
+
+// The four portraits in the biography also open in the photo viewer.
+function addMoments(){
+ const portraits=[
+  ['P037','桌边','长沙 · 课堂交流','长沙课堂，子牛来到学员桌边。','54% 50%'],
+  ['P055','讲台','闭门分享 · 现场讲解','子牛面向听众，手持翻页笔讲解，屏幕为活动当时的介绍。','86% 54%'],
+  ['P065','实操','长沙 · 电脑实操','子牛坐在电脑前使用鼠标，桌上放着麦克风。','32% 45%'],
+  ['P054','肖像','书桌前 · 子牛','深色立领的正式肖像，子牛正对镜头坐在书桌前。','50% 41%']
+ ];
+ const parent=document.querySelector('#about .portrait');
+ if(!parent||!parent.querySelector('.pic')||parent.querySelector('.zn-portraits'))return;
+ for(const [id,,title] of portraits)if(!photoNames[id])photoNames[id]=title;
+ photoSets.push(portraits.map(p=>p[0]));
+ const group=document.createElement('div');group.className='zn-portraits';group.setAttribute('aria-label','选择子牛的现场照片和个人肖像');group.setAttribute('role','group');
+ const stage=parent.querySelector('.pic'),caption=parent.querySelector('figcaption');
+ group.innerHTML=portraits.map(([id,short,label,alt,pos],i)=>'<button type="button" data-memory="'+id+'" aria-pressed="'+(i===0)+'" aria-label="查看'+label+'"><img loading="lazy" alt="" src="media/'+id+'.webp" style="object-position:'+pos+'"><span>'+short+'</span></button>').join('');
+ parent.classList.add('zn-album');parent.append(group);caption.setAttribute('aria-live','polite');
+ let current=0;
+ function change(n){
+  const [id,short,label,alt,position]=portraits[n];
+  const img=stage.querySelector('img');current=n;img.alt=alt;img.style.objectPosition=position;img.src='media/'+id+'.webp';
+  stage.dataset.photo=id;stage.classList.toggle('zn-fullphoto',id==='P054');stage.setAttribute('aria-label','放大'+label);
+  caption.innerHTML='<span>'+label+'</span><small>'+(id==='P055'?'屏幕内容为历史影像':'点击图片放大')+'</small>';
+  for(const btn of group.children)btn.setAttribute('aria-pressed',String(btn.dataset.memory===id))
+ }
+ group.addEventListener('click',e=>{const btn=e.target.closest('[data-memory]');if(btn)change(portraits.findIndex(r=>r[0]===btn.dataset.memory))});
+ group.addEventListener('keydown',e=>{if(!['ArrowRight','ArrowLeft'].includes(e.key))return;e.preventDefault();change((current+(e.key==='ArrowRight'?1:-1)+portraits.length)%portraits.length);group.children[current].focus()});
+ change(0)
+}
+addMoments();
+
+// Keep a section heading in place on rotation only when the visitor is still at that heading.
+function preserveSection(){
+ let width=innerWidth, aligned=null, frame=0;
+ function measure(){
+  if(innerWidth!==width||modal.open)return;
+  const target=document.getElementById(location.hash.slice(1));
+  if(!target||!target.matches('main section, #guangzhou, #mentor, #contact')){aligned=null;return}
+  const inset=$('body>header').getBoundingClientRect().bottom+(parseFloat(getComputedStyle(target).scrollMarginTop)||0);
+  aligned=Math.abs(target.getBoundingClientRect().top-inset)<4?target:null;
+ }
+ addEventListener('resize',()=>{
+  if(innerWidth===width)return;
+  width=innerWidth;
+  const target=aligned;
+  cancelAnimationFrame(frame);
+  frame=requestAnimationFrame(()=>{
+   if(target&&!modal.open&&location.hash==='#'+target.id)target.scrollIntoView({block:'start',behavior:'instant'});
+   measure()
+  })
+ },{passive:true});
+ for(const ev of ['scroll','hashchange','pageshow'])addEventListener(ev,measure,{passive:true});
+ for(const ev of ['pointerdown','wheel','keydown'])addEventListener(ev,()=>{cancelAnimationFrame(frame)},{passive:true,capture:true});
+ measure()
+}
+preserveSection();
