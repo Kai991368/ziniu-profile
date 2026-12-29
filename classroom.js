@@ -2417,7 +2417,7 @@ function rememberClassPosition(){
   // on its own heading after a width change. Keep a genuine reading position
   // instead once the visitor has moved on, focused a field or panned away.
   const id=location.hash.substring(1);
-  const target=['lesson','practice','speech','stage','videos','about','mentor','ideas','honor','contact'].includes(id)?document.getElementById(id):null;
+  const target=['lesson','practice','speech','stage','guangzhou','videos','about','mentor','ideas','honor','contact'].includes(id)?document.getElementById(id):null;
   const chosen=active?.closest('.zn-class [data-q] [aria-pressed="true"]');
   const feedback=chosen?.closest('[data-q]')?.nextElementSibling;
   // An answer may already be fully visible without moving off the deep link.
@@ -2508,124 +2508,257 @@ function rememberClassPosition(){
 
 /* 99-run.js */
 {
-const book={"A":{"seen":{"fact":"普通清单背面印着 168 元。换一张送礼用的清单，正反两面都没标价。","topic":"拿掉小票，价格还藏在哪儿？","rows":[["open","从礼盒里抽出购物小票","送礼，拿掉小票就够了吗？"],["price","翻过随箱清单，拍近一点","看，背面还印着 168 元。"],["pair","换一张送礼用的清单，拍两面","换成这张，两面都没写价格。"]],"note":"查过的是这张清单。外箱和短信没查过，别承诺“绝对看不到价格”。","ask":"我开礼盒店。顾客问：“礼盒直接寄给我妈，能别让她看到价钱吗？”\n我掌握的情况是，普通清单背面印着 168 元。换一张送礼用的清单，正反两面都没标价。\n请找出顾客下单前最担心的事，把它写成一个具体的短视频选题。给我一条 15 秒脚本，分成三个连续镜头。每镜写清秒数、拍什么和一句能直接说的口播。\n第一镜就回应顾客。只写我能拍出来的动作和查过的事实，没查过的改成待验证的问题。最后提醒我拍摄前还要核实什么。","doc":"<div class=\"walk-types\"><span>AI 脚本示范</span><small>15 秒　/　3 镜</small></div><h3>拿掉小票，价格还藏在哪儿？</h3><ol class=\"walk-shots\"><li><svg class=\"walk-art\" aria-hidden=\"true\" viewBox=\"0 0 112 78\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><title>抽出购物小票</title><rect width=\"112\" height=\"78\" rx=\"5\" fill=\"#eae4d9\"/><path d=\"M0 60 112 49V78H0Z\" fill=\"#d8d0c1\"/><path d=\"m16 38 45-13 35 9-44 15z\" fill=\"#a23b2d\"/><path d=\"m16 38 36 11v21L16 58z\" fill=\"#873726\"/><path d=\"M52 49 96 34v21L52 70z\" fill=\"#bb5341\"/><path d=\"m34 44 43-14 6 1.8-44 14v20l-5-2z\" fill=\"#efc476\"/><path d=\"m38 32 5-2 36 10v20l-5 2V41z\" fill=\"#f6d694\"/><g transform=\"rotate(13 61 29)\"><path d=\"M47 6h32v36l-4-2-4 2-4-2-4 2-4-2-4 2-4-2-4 2z\" fill=\"#fffcf4\" stroke=\"#b6ab95\"/><path d=\"M53 13h20M53 18h14M53 23h20M53 28h20M53 33h11\" stroke=\"#5a6773\" stroke-width=\"1.5\"/></g><path d=\"M30 31V10m-6 6 6-6 6 6\" stroke=\"#93402b\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><div><small>0–4 秒</small><b>从礼盒里抽出购物小票</b><p>“送礼，拿掉小票就够了吗？”</p></div></li><li><svg class=\"walk-art\" aria-hidden=\"true\" viewBox=\"0 0 112 78\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><title>背面有金额</title><rect width=\"112\" height=\"78\" rx=\"5\" fill=\"#eae4d9\"/><path d=\"M0 60 112 49V78H0Z\" fill=\"#d8d0c1\"/><g transform=\"rotate(-6 55 39)\"><path d=\"M18 10h76v58H18z\" fill=\"#fffcf5\" stroke=\"#b9ad94\"/><path d=\"M28 18h31M28 24h55\" stroke=\"#a7a496\" stroke-width=\"2\"/><path d=\"M28 59h55\" stroke=\"#b2a994\" stroke-dasharray=\"3 3\"/><text x=\"56\" y=\"48\" text-anchor=\"middle\" fill=\"#923320\" style=\"font:bold 20px Arial,sans-serif;stroke:none\">¥168</text><ellipse cx=\"56\" cy=\"42\" rx=\"31\" ry=\"14.5\" stroke=\"#b85c37\" stroke-width=\"1.6\"/></g></svg><div><small>4–9 秒</small><b>翻过随箱清单，拍近一点</b><p>“看，背面还印着 168 元。”</p></div></li><li><svg class=\"walk-art\" aria-hidden=\"true\" viewBox=\"0 0 112 78\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><title>换单核对两面</title><rect width=\"112\" height=\"78\" rx=\"5\" fill=\"#eae4d9\"/><path d=\"M0 60 112 49V78H0Z\" fill=\"#d8d0c1\"/><g transform=\"rotate(-8 32 37)\"><rect x=\"13\" y=\"12\" width=\"42\" height=\"52\" fill=\"#fffbf1\" stroke=\"#bbaf99\"/><rect x=\"19\" y=\"20\" width=\"14\" height=\"6\" fill=\"#af4530\"/><path d=\"M19 32h28M19 37h21M19 42h26M19 47h17\" stroke=\"#73797b\" stroke-width=\"1.5\"/></g><g transform=\"rotate(9 74 39)\"><rect x=\"57\" y=\"12\" width=\"42\" height=\"52\" fill=\"#fffcf6\" stroke=\"#bbaf99\"/><path d=\"M64 25h28M64 31h22M64 37h27M64 43h16\" stroke=\"#73797b\" stroke-width=\"1.5\"/></g><circle cx=\"87\" cy=\"56\" r=\"13\" fill=\"#1f6b57\"/><path d=\"m81 56 4 4 8-9\" stroke=\"white\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><div><small>9–15 秒</small><b>换一张送礼用的清单，拍两面</b><p>“换成这张，两面都没写价格。”</p></div></li></ol><p class=\"walk-footnote\">查过的是这张清单。外箱和短信没查过，别承诺“绝对看不到价格”。</p>","file":"子牛课堂 · 礼盒店短视频脚本（模拟）\n顾客留言　礼盒直接寄给我妈，能别让她看到价钱吗？\n已知情况　普通清单背面印着 168 元。换一张送礼用的清单，正反两面都没标价。\n选题　拿掉小票，价格还藏在哪儿？\n\n0–4 秒　拍摄　从礼盒里抽出购物小票\n口播　“送礼，拿掉小票就够了吗？”\n\n4–9 秒　拍摄　翻过随箱清单，拍近一点\n口播　“看，背面还印着 168 元。”\n\n9–15 秒　拍摄　换一张送礼用的清单，拍两面\n口播　“换成这张，两面都没写价格。”\n\n复核　查过的是这张清单。外箱和短信没查过，别承诺“绝对看不到价格”。\n实拍前请使用脱敏的示例单据。\n\n给 AI 的话\n我开礼盒店。顾客问：“礼盒直接寄给我妈，能别让她看到价钱吗？”\n我掌握的情况是，普通清单背面印着 168 元。换一张送礼用的清单，正反两面都没标价。\n请找出顾客下单前最担心的事，把它写成一个具体的短视频选题。给我一条 15 秒脚本，分成三个连续镜头。每镜写清秒数、拍什么和一句能直接说的口播。\n第一镜就回应顾客。只写我能拍出来的动作和查过的事实，没查过的改成待验证的问题。最后提醒我拍摄前还要核实什么。\n\n换成我的生意 · 填好方括号，单独复制这一段给 AI\n我做的是【行业或产品】。顾客下单前问我“【一条原话，隐去个人信息】”。我已经查过【能拍到的事实】，还不确定【没有核实的部分】。\n请找出顾客最担心的一件事，写一个短视频选题。用 15 秒、三个连续镜头回答它。每镜写明秒数、具体动作和一句我能直接说的话。还没验证的改成问题，不编结果。最后列一份开拍前要核实的清单。\n\n拍完回看　遮住口播，哪一镜还能让人看到答案？如果没有，先补拍这个动作。"},"unknown":{"fact":"只听了顾客的要求，还没看过盒里的清单，也没查过收件短信。","topic":"送人前，怎么查礼盒会不会露价？","rows":[["open","从礼盒里抽出购物小票","送礼，拿掉小票就够了吗？"],["check","取出随箱清单，正反都拍","这张清单的背面，写没写价钱？"],["wait","让镜头停在打开的礼盒上","我先替你查清楚，再封箱。"]],"note":"没检查过，先把“没有价格”改成“怎么检查”。拍完再把实际结果补上。","ask":"我开礼盒店。顾客问：“礼盒直接寄给我妈，能别让她看到价钱吗？”\n我掌握的情况是，只听了顾客的要求，还没看过盒里的清单，也没查过收件短信。\n请找出顾客下单前最担心的事，把它写成一个具体的短视频选题。给我一条 15 秒脚本，分成三个连续镜头。每镜写清秒数、拍什么和一句能直接说的口播。\n第一镜就回应顾客。只写我能拍出来的动作和查过的事实，没查过的改成待验证的问题。最后提醒我拍摄前还要核实什么。","doc":"<div class=\"walk-types\"><span>AI 脚本示范</span><small>15 秒　/　3 镜</small></div><h3>送人前，怎么查礼盒会不会露价？</h3><ol class=\"walk-shots\"><li><svg class=\"walk-art\" aria-hidden=\"true\" viewBox=\"0 0 112 78\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><title>抽出购物小票</title><rect width=\"112\" height=\"78\" rx=\"5\" fill=\"#eae4d9\"/><path d=\"M0 60 112 49V78H0Z\" fill=\"#d8d0c1\"/><path d=\"m16 38 45-13 35 9-44 15z\" fill=\"#a23b2d\"/><path d=\"m16 38 36 11v21L16 58z\" fill=\"#873726\"/><path d=\"M52 49 96 34v21L52 70z\" fill=\"#bb5341\"/><path d=\"m34 44 43-14 6 1.8-44 14v20l-5-2z\" fill=\"#efc476\"/><path d=\"m38 32 5-2 36 10v20l-5 2V41z\" fill=\"#f6d694\"/><g transform=\"rotate(13 61 29)\"><path d=\"M47 6h32v36l-4-2-4 2-4-2-4 2-4-2-4 2-4-2-4 2z\" fill=\"#fffcf4\" stroke=\"#b6ab95\"/><path d=\"M53 13h20M53 18h14M53 23h20M53 28h20M53 33h11\" stroke=\"#5a6773\" stroke-width=\"1.5\"/></g><path d=\"M30 31V10m-6 6 6-6 6 6\" stroke=\"#93402b\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><div><small>0–4 秒</small><b>从礼盒里抽出购物小票</b><p>“送礼，拿掉小票就够了吗？”</p></div></li><li><svg class=\"walk-art\" aria-hidden=\"true\" viewBox=\"0 0 112 78\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><title>尚待核对</title><rect width=\"112\" height=\"78\" rx=\"5\" fill=\"#eae4d9\"/><path d=\"M0 60 112 49V78H0Z\" fill=\"#d8d0c1\"/><rect x=\"28\" y=\"10\" width=\"46\" height=\"55\" fill=\"#fffdf6\" stroke=\"#b8ad92\"/><path d=\"M36 20h30M36 27h21M36 34h24M36 41h16M36 48h27\" stroke=\"#848478\" stroke-width=\"1.7\"/><circle cx=\"68\" cy=\"41\" r=\"16\" fill=\"#fef9ed\" stroke=\"#304559\" stroke-width=\"3\"/><path d=\"m79 53 13 13\" stroke=\"#304559\" stroke-width=\"5\" stroke-linecap=\"round\"/><text x=\"68\" y=\"48\" text-anchor=\"middle\" fill=\"#9b4124\" style=\"font:bold 21px Arial,sans-serif;stroke:none\">?</text></svg><div><small>4–9 秒</small><b>取出随箱清单，正反都拍</b><p>“这张清单的背面，写没写价钱？”</p></div></li><li><svg class=\"walk-art\" aria-hidden=\"true\" viewBox=\"0 0 112 78\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><title>先不封箱</title><rect width=\"112\" height=\"78\" rx=\"5\" fill=\"#eae4d9\"/><path d=\"M0 60 112 49V78H0Z\" fill=\"#d8d0c1\"/><path d=\"m16 38 45-13 35 9-44 15z\" fill=\"#a23b2d\"/><path d=\"m16 38 36 11v21L16 58z\" fill=\"#873726\"/><path d=\"M52 49 96 34v21L52 70z\" fill=\"#bb5341\"/><path d=\"m34 44 43-14 6 1.8-44 14v20l-5-2z\" fill=\"#efc476\"/><path d=\"m38 32 5-2 36 10v20l-5 2V41z\" fill=\"#f6d694\"/><circle cx=\"77\" cy=\"23\" r=\"15\" fill=\"#18324c\"/><path d=\"M73 17v12M81 17v12\" stroke=\"#ffe2a5\" stroke-width=\"4\" stroke-linecap=\"round\"/></svg><div><small>9–15 秒</small><b>让镜头停在打开的礼盒上</b><p>“我先替你查清楚，再封箱。”</p></div></li></ol><p class=\"walk-footnote\">没检查过，先把“没有价格”改成“怎么检查”。拍完再把实际结果补上。</p>","file":"子牛课堂 · 礼盒店短视频脚本（模拟）\n顾客留言　礼盒直接寄给我妈，能别让她看到价钱吗？\n已知情况　只听了顾客的要求，还没看过盒里的清单，也没查过收件短信。\n选题　送人前，怎么查礼盒会不会露价？\n\n0–4 秒　拍摄　从礼盒里抽出购物小票\n口播　“送礼，拿掉小票就够了吗？”\n\n4–9 秒　拍摄　取出随箱清单，正反都拍\n口播　“这张清单的背面，写没写价钱？”\n\n9–15 秒　拍摄　让镜头停在打开的礼盒上\n口播　“我先替你查清楚，再封箱。”\n\n复核　没检查过，先把“没有价格”改成“怎么检查”。拍完再把实际结果补上。\n实拍前请使用脱敏的示例单据。\n\n给 AI 的话\n我开礼盒店。顾客问：“礼盒直接寄给我妈，能别让她看到价钱吗？”\n我掌握的情况是，只听了顾客的要求，还没看过盒里的清单，也没查过收件短信。\n请找出顾客下单前最担心的事，把它写成一个具体的短视频选题。给我一条 15 秒脚本，分成三个连续镜头。每镜写清秒数、拍什么和一句能直接说的口播。\n第一镜就回应顾客。只写我能拍出来的动作和查过的事实，没查过的改成待验证的问题。最后提醒我拍摄前还要核实什么。\n\n换成我的生意 · 填好方括号，单独复制这一段给 AI\n我做的是【行业或产品】。顾客下单前问我“【一条原话，隐去个人信息】”。我已经查过【能拍到的事实】，还不确定【没有核实的部分】。\n请找出顾客最担心的一件事，写一个短视频选题。用 15 秒、三个连续镜头回答它。每镜写明秒数、具体动作和一句我能直接说的话。还没验证的改成问题，不编结果。最后列一份开拍前要核实的清单。\n\n拍完回看　遮住口播，哪一镜还能让人看到答案？如果没有，先补拍这个动作。"}},"B":{"one":{"fact":"客户说：“100 盒全送广州同一处。”","rows":[{"place":"广州","q":100,"price":158,"sum":15800}],"total":"15,800 元","sum":15800,"response":"100 盒送同一处，每盒 158 元，货款共 15,800 元，运费另核。","ask":"你是礼盒店的报价助手。请只使用下面的现行价表。\n【现行规则】同一订单按每个收货地址分别计价。一个地址不满 100 盒，每盒 168 元。一个地址满 100 盒，该处全部按每盒 158 元。只算货款，运费另核。\n【本次询价】100 盒全送广州同一处。\n先检查有几个收货地址、每处各几盒，核对各处数量之和与订单总数。分配不清或数量对不上，先写一句给客户的追问，暂不报价。不要套用往期特批价。\n资料齐全时，请按地址逐行列数量、适用单价、计算依据和小计，再给货款合计。最后写一段给客户的简短回复，写明运费另核。","doc":"<div class=\"walk-types\"><span>AI 报价示范</span><small>礼盒　/　100 盒</small></div><div class=\"walk-total\"><span>货款合计 · 不含运费</span><strong>15,800 元</strong></div><div class=\"walk-distribution\"><div class=\"walk-cell walk-label\"><span>地址</span><span>盒数 × 单价</span><span>小计</span></div><div class=\"walk-cell\"><span>广州</span><span>100 × 158</span><b>15,800 元</b></div></div><div class=\"walk-correction\"><b>为什么能打折？</b><p>同一处刚好满 100 盒，整批都能用优惠价。把订单改成送两处，看看还能不能打折。</p></div><div class=\"walk-client\"><small>给客户的回复草稿</small><p>“100 盒送同一处，每盒 158 元，货款共 15,800 元，运费另核。”</p></div>","file":"子牛课堂 · 礼盒店报价卡（模拟）\n\n现行规则　同一订单按每个收货地址分别计价。一个地址不满 100 盒，每盒 168 元。一个地址满 100 盒，该处全部按每盒 158 元。只算货款，运费另核。\n收货地址或每处数量不清、分配之和不符时，暂停计算，先核对。\n\n客户说：“100 盒全送广州同一处。”\n广州　100 盒 × 158 元 = 15,800 元\n货款　15,800 元，不含运费\n复核　同一处刚好满 100 盒，整批都能用优惠价。把订单改成送两处，看看还能不能打折。\n参考回复　100 盒送同一处，每盒 158 元，货款共 15,800 元，运费另核。\n\n给 AI 的话\n你是礼盒店的报价助手。请只使用下面的现行价表。\n【现行规则】同一订单按每个收货地址分别计价。一个地址不满 100 盒，每盒 168 元。一个地址满 100 盒，该处全部按每盒 158 元。只算货款，运费另核。\n【本次询价】100 盒全送广州同一处。\n先检查有几个收货地址、每处各几盒，核对各处数量之和与订单总数。分配不清或数量对不上，先写一句给客户的追问，暂不报价。不要套用往期特批价。\n资料齐全时，请按地址逐行列数量、适用单价、计算依据和小计，再给货款合计。最后写一段给客户的简短回复，写明运费另核。\n\n换成我的生意 · 填好方括号，单独复制这一段给 AI\n仅用这张现行价表草拟回复。商品及规格【填写】。价表适用范围和有效期【填写】。按【地址、款式、颜色等实际条件】分开计算，每组满【数量和单位】时【优惠规则】，不满时【普通规则】。运费、税费和其他费用【填写，未知的单列待核】。客户要买【写清总量和每组数量，去掉个人信息】。\n先核对适用范围、有效期和分组数量。信息不全或互相矛盾时，停下追问。资料齐全时，逐组写数量、单价、依据和小计，列出合计及未含费用，再写一段给客户的回复草稿。\n\n发给客户前　拿三张样单验算。刚好达标、差一件、缺少分组信息。第三张应先追问。确认价表有效、算式和费用无误、自己有权限后再发。"},"split":{"fact":"客户说：“广州送 60 盒，深圳送 40 盒。”","rows":[{"place":"广州","q":60,"price":168,"sum":10080},{"place":"深圳","q":40,"price":168,"sum":6720}],"total":"16,800 元","sum":16800,"response":"广州 60 盒、深圳 40 盒，每处都按 168 元一盒。货款共 16,800 元，运费另核。","ask":"你是礼盒店的报价助手。请只使用下面的现行价表。\n【现行规则】同一订单按每个收货地址分别计价。一个地址不满 100 盒，每盒 168 元。一个地址满 100 盒，该处全部按每盒 158 元。只算货款，运费另核。\n【本次询价】广州送 60 盒，深圳送 40 盒。\n先检查有几个收货地址、每处各几盒，核对各处数量之和与订单总数。分配不清或数量对不上，先写一句给客户的追问，暂不报价。不要套用往期特批价。\n资料齐全时，请按地址逐行列数量、适用单价、计算依据和小计，再给货款合计。最后写一段给客户的简短回复，写明运费另核。","doc":"<div class=\"walk-types\"><span>AI 报价示范</span><small>礼盒　/　100 盒</small></div><div class=\"walk-total\"><span>货款合计 · 不含运费</span><strong>16,800 元</strong></div><div class=\"walk-distribution\"><div class=\"walk-cell walk-label\"><span>地址</span><span>盒数 × 单价</span><span>小计</span></div><div class=\"walk-cell\"><span>广州</span><span>60 × 168</span><b>10,080 元</b></div><div class=\"walk-cell\"><span>深圳</span><span>40 × 168</span><b>6,720 元</b></div></div><div class=\"walk-correction\"><b>为什么不能按 158 元算？</b><p>两处都没满 100 盒。合起来套用优惠价就成了 15,800 元，每盒少算 10 元，整单少报 1,000 元。</p></div><div class=\"walk-client\"><small>给客户的回复草稿</small><p>“广州 60 盒、深圳 40 盒，每处都按 168 元一盒。货款共 16,800 元，运费另核。”</p></div>","file":"子牛课堂 · 礼盒店报价卡（模拟）\n\n现行规则　同一订单按每个收货地址分别计价。一个地址不满 100 盒，每盒 168 元。一个地址满 100 盒，该处全部按每盒 158 元。只算货款，运费另核。\n收货地址或每处数量不清、分配之和不符时，暂停计算，先核对。\n\n客户说：“广州送 60 盒，深圳送 40 盒。”\n广州　60 盒 × 168 元 = 10,080 元\n深圳　40 盒 × 168 元 = 6,720 元\n货款　16,800 元，不含运费\n复核　两处都没满 100 盒。合起来套用优惠价就成了 15,800 元，每盒少算 10 元，整单少报 1,000 元。\n参考回复　广州 60 盒、深圳 40 盒，每处都按 168 元一盒。货款共 16,800 元，运费另核。\n\n给 AI 的话\n你是礼盒店的报价助手。请只使用下面的现行价表。\n【现行规则】同一订单按每个收货地址分别计价。一个地址不满 100 盒，每盒 168 元。一个地址满 100 盒，该处全部按每盒 158 元。只算货款，运费另核。\n【本次询价】广州送 60 盒，深圳送 40 盒。\n先检查有几个收货地址、每处各几盒，核对各处数量之和与订单总数。分配不清或数量对不上，先写一句给客户的追问，暂不报价。不要套用往期特批价。\n资料齐全时，请按地址逐行列数量、适用单价、计算依据和小计，再给货款合计。最后写一段给客户的简短回复，写明运费另核。\n\n换成我的生意 · 填好方括号，单独复制这一段给 AI\n仅用这张现行价表草拟回复。商品及规格【填写】。价表适用范围和有效期【填写】。按【地址、款式、颜色等实际条件】分开计算，每组满【数量和单位】时【优惠规则】，不满时【普通规则】。运费、税费和其他费用【填写，未知的单列待核】。客户要买【写清总量和每组数量，去掉个人信息】。\n先核对适用范围、有效期和分组数量。信息不全或互相矛盾时，停下追问。资料齐全时，逐组写数量、单价、依据和小计，列出合计及未含费用，再写一段给客户的回复草稿。\n\n发给客户前　拿三张样单验算。刚好达标、差一件、缺少分组信息。第三张应先追问。确认价表有效、算式和费用无误、自己有权限后再发。"},"unknown":{"fact":"客户说：“订 100 盒，多少钱？”","rows":[],"total":"先问地址和数量","sum":null,"response":"请问这 100 盒送到同一个地址，还是分开送？如果分开送，每处各几盒？","ask":"你是礼盒店的报价助手。请只使用下面的现行价表。\n【现行规则】同一订单按每个收货地址分别计价。一个地址不满 100 盒，每盒 168 元。一个地址满 100 盒，该处全部按每盒 158 元。只算货款，运费另核。\n【本次询价】订 100 盒，多少钱？\n先检查有几个收货地址、每处各几盒，核对各处数量之和与订单总数。分配不清或数量对不上，先写一句给客户的追问，暂不报价。不要套用往期特批价。\n资料齐全时，请按地址逐行列数量、适用单价、计算依据和小计，再给货款合计。最后写一段给客户的简短回复，写明运费另核。","doc":"<div class=\"walk-types\"><span>AI 报价示范</span><small>礼盒　/　100 盒</small></div><div class=\"walk-total\"><span>收货安排未确认</span><strong>先问地址和数量</strong></div><p class=\"walk-pause\">先不报总价。请客户补充每处收多少盒，再查对应的单价。</p><div class=\"walk-correction\"><b>这次缺了什么？</b><p>同一处和分两处，货款可能不同。要先问清收货安排，才能决定用哪档单价。</p></div><div class=\"walk-client\"><small>可以这样追问</small><p>“请问这 100 盒送到同一个地址，还是分开送？如果分开送，每处各几盒？”</p></div>","file":"子牛课堂 · 礼盒店报价卡（模拟）\n\n现行规则　同一订单按每个收货地址分别计价。一个地址不满 100 盒，每盒 168 元。一个地址满 100 盒，该处全部按每盒 158 元。只算货款，运费另核。\n收货地址或每处数量不清、分配之和不符时，暂停计算，先核对。\n\n客户说：“订 100 盒，多少钱？”\n\n暂不报价\n复核　同一处和分两处，货款可能不同。要先问清收货安排，才能决定用哪档单价。\n参考回复　请问这 100 盒送到同一个地址，还是分开送？如果分开送，每处各几盒？\n\n给 AI 的话\n你是礼盒店的报价助手。请只使用下面的现行价表。\n【现行规则】同一订单按每个收货地址分别计价。一个地址不满 100 盒，每盒 168 元。一个地址满 100 盒，该处全部按每盒 158 元。只算货款，运费另核。\n【本次询价】订 100 盒，多少钱？\n先检查有几个收货地址、每处各几盒，核对各处数量之和与订单总数。分配不清或数量对不上，先写一句给客户的追问，暂不报价。不要套用往期特批价。\n资料齐全时，请按地址逐行列数量、适用单价、计算依据和小计，再给货款合计。最后写一段给客户的简短回复，写明运费另核。\n\n换成我的生意 · 填好方括号，单独复制这一段给 AI\n仅用这张现行价表草拟回复。商品及规格【填写】。价表适用范围和有效期【填写】。按【地址、款式、颜色等实际条件】分开计算，每组满【数量和单位】时【优惠规则】，不满时【普通规则】。运费、税费和其他费用【填写，未知的单列待核】。客户要买【写清总量和每组数量，去掉个人信息】。\n先核对适用范围、有效期和分组数量。信息不全或互相矛盾时，停下追问。资料齐全时，逐组写数量、单价、依据和小计，列出合计及未含费用，再写一段给客户的回复草稿。\n\n发给客户前　拿三张样单验算。刚好达标、差一件、缺少分组信息。第三张应先追问。确认价表有效、算式和费用无误、自己有权限后再发。"}}};
-function wireWalkthrough(walk) {
- const k=walk.dataset.walk,a=k==='A';
- const each=sel=>Array.from(walk.querySelectorAll(sel));
- const pick=sel=>walk.querySelector(sel);
- const lesson=book[k];
- let current=lesson[a?'seen':'split'],shirt='mixed',outcome='';
- const example=pick('.walk-example'),work=pick('.walk-work'),bar=pick('.walk-end'),go=pick('[data-action="try"]'),review=pick('.walk-review'),verdict=pick('[data-verdict]');
- const focusHere=element=>{element.focus({preventScroll:true});element.scrollIntoView({block:'start',behavior:'instant'})};
- const selectOne=(key,item)=>each('[data-'+key+']').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[key]===item)));
- function view(which) {
-   const active=which==='exercise';
-   example.hidden=bar.hidden=active;work.hidden=!active;go.setAttribute('aria-expanded',String(active));
-   const label=active?pick('h3[tabindex]'):pick('h2');
-   walk.closest('section').setAttribute('aria-labelledby',active?'tryTitle'+k:'walkTitle'+k);
-   if(!label.hasAttribute('tabindex'))label.setAttribute('tabindex','-1');
-   label.focus({preventScroll:true});
-   walk.scrollIntoView({block:'start',behavior:'instant'});
+const soloStories=[{"key":"slides","label":"接单做服务","job":"我一个人接 PPT 设计单","role":"PPT 设计","ad":"专业承接各类 PPT 设计，精美大气，价格实惠，欢迎私聊。","customer":"明天见客户，只有 3 分钟，手里 20 页 PPT 怎么讲得完？","reason":"他正愁 3 分钟讲不完。先帮他挑出该讲的 3 页，他才知道找你能解决什么。","post":["20 页 PPT，客户只给 3 分钟，你先讲哪 3 页？","我会先把“公司简介”移到后面。比如给餐厅老板介绍点餐系统，先挑这三页讲。","你下次见客户，希望他看完约个演示，还是直接试一单？"],"steps":[["难题","午饭高峰，顾客排队等点单。"],["办法","扫一下桌码，演示怎么下单。"],["下一步","先选一桌，试一个午市。"]],"proof":"用一份模拟的餐厅点餐系统介绍，演示把公司简介移到后面，保留难题、操作演示和试用安排三页。","shotTitle":"20 页怎么讲成 3 分钟？","shots":[["拍一屏密密麻麻的缩略图","20 页，只有 3 分钟，怎么讲？"],["把“公司简介”后移，圈出三页","难题、演示、下一步，各留一页。"],["停在“先试一桌”这一页","换成你，最想让客户做哪一步？"]],"askBack":"让对方说清下一次见客户，希望客户做的决定。","teaching":"把“我能做 PPT”换成“帮你挑出该讲的 3 页”。看有几位客户开始谈自己的汇报。","prices":[["重点 3 页排版","360 元"],["整套 20 页排版","1,200 元"]],"limit":"客户提供定稿，只做排版。能否明早交，先查排期。","policy":"已有定稿，只做排版。重点 3 页共 360 元，整套 20 页共 1,200 元，不含代写，不自行打折。交期要另查排期。","customerGoal":"同样是 20 页，有人只改上台讲的 3 页，有人要把整套发给客户。","B":{"ask":["我也有 20 页，明天只讲 3 分钟。做一份多少钱？","1,200 元。","还没弄清他要改几页，就默认要改整套。","如果文字已经定了，只排上台讲的 3 页是 360 元，整套 20 页是 1,200 元。明天能不能交，我得先查排期。","您明天只用那 3 页讲，还是要把 20 页都发给客户？","先说价，讲清包含什么。最后只问一件会改变报价的事。"],"budget":["我只有 400 元，20 页都能帮我做吗？","算了，400 元我全包。","随口让价，就把原本只够做 3 页的预算变成了 20 页的工作。","400 元以内可以做上台用的 3 页，排版共 360 元，另外 17 页沿用您的原稿。整套排版要 1,200 元。交期还得查一下。","这次只把上台讲的 3 页排好，够用吗？","预算缩小，就把可以做到哪一步说实在。让客户自己选择。"],"quiet":["发完“整套 1,200 元”，客户一直没回。","是不是太贵了？我再给您便宜点。","没回消息，猜不出他是不是嫌贵。","先不追加消息。只记下“已报整套价，未回复”。","上一次漏问了页数。如果他主动回来，先问“只改上台用的 3 页，还是整套都要发给客户？”","没有得到再次联系的许可，先停在这里。"],"stop":["我已经找到人做了，不用再联系了。","要不我先免费做一页？","对方已经明确说了不用联系。","停止联系，取消后续提醒。","记录“客户已选其他人，明确不再联系”。不要再发试稿或优惠。","尊重明确拒绝。把客户说过的话和自己的判断分开。"],"later":["上午客户说：“下午三点再找我，我先问老板要不要整套。”","老板同意了吗？现在能定了吧？","客户约的是确认页数。现在可以接着原来的问题聊，不用催他付款。","按上午说的，我来确认一下。您明天是只用上台讲的 3 页，还是要把 20 页都发给客户？","定稿排版，3 页是 360 元，整套是 1,200 元。能否明早交还要看排期。","等到双方约好的时间，只问约定的那件事。没收到回复就先停下。"]}},{"key":"shop","label":"卖产品","role":"女裤零售","job":"我在朋友圈卖通勤裤","ad":"新款通勤裤上架啦，百搭显瘦，喜欢的姐妹来问我！","customer":"我身高 158，这条裤子平底鞋穿会不会拖地？","reason":"同样的身高，腿长和穿衣习惯也不同。教她量一条自己的裤子，比一句“放心穿”有用。","post":["买裤子怕拖地？先拿出一条你穿平底鞋时长度刚好的裤子。","把它铺平，从裆缝交叉处沿内侧量到裤脚。我也照这样量了两条样裤。","你那条合身的裤子，内长更接近 66 厘米还是 72 厘米？"],"steps":[["短款","样裤内长 66 厘米。"],["常规款","样裤内长 72 厘米。"],["对照","和自己的比一比，还要看版型。"]],"proof":"用同一方法量两条样裤的裤内长，短款 66 厘米、常规款 72 厘米。只供比较，不保证一定合身。","shotTitle":"158 穿哪条？先量一个数","shots":[["平铺一条穿着合身的裤子","怕拖地？先找条长度刚好的裤子。"],["卷尺从裆缝交叉处量到裤脚","从裆缝量到裤脚，一条 66，一条 72 厘米。"],["把两个数字和裤脚一起拍清","你那条更接近哪一个？"]],"askBack":"请顾客说一个合身裤子的裤内长，不索取个人照片。","teaching":"把“显瘦百搭”换成一个能自己量的数。顾客下一句就能告诉你她的实际需要。","prices":[["短款 · 样裤内长 66 厘米","199 元"],["常规款 · 样裤内长 72 厘米","199 元"]],"limit":"单条价。运费和库存另查，不凭身高保证合身。","policy":"短款、常规款每条均为 199 元。样裤内长分别是 66 厘米和 72 厘米。没有授权折扣，运费、具体尺码实测值、库存和发货时间另核。不能只凭身高判断合身。","customerGoal":"顾客担心拖地。能说清样裤量了多长，不代表已经知道她穿着合不合适。","B":{"ask":["短款一条多少钱？我 158，穿起来会拖地吗？","199，肯定不会拖地。","价格报对了。只凭身高，还不能替她保证合身。","短款每条 199 元，运费和库存另查。我这条样裤的内长是 66 厘米，只看身高还不能判断会不会拖地。","您那条穿平底鞋时刚好合适的裤子，从裆缝到裤脚有多长？","把能确认的价格报出来，再问一个可以实际比较的尺寸。"],"budget":["我的预算只有 150 元，能按这个价给我吗？","先拍，差价我给你退。","没有这项优惠，不能答应退差价。","这款两种长度都是 199 元一条，目前做不到 150 元，运费也要先查。","如果 150 元是预算上限，这款先不用着急买。","没有合适的选择就说清楚，不用编一项优惠。"],"quiet":["发完“199 元”，对方没再回复。","今天就涨价了，要不要留一条？","对方没说嫌贵，店里也没有涨价通知。","先不发消息。记录“已报单价，未回复，裤长未确认”。","她一开始担心拖地。如果她再问，先拿样裤的实测内长做对照。","沉默只说明还没收到回答。不要用虚构的涨价催促。"],"stop":["不用给我发新款了。","这条真的很适合你，再看看。","这是明确拒绝继续接收推荐。","不再发送推荐，取消新款提醒。","记录“已明确拒绝后续推荐”。不要换其他渠道继续推销。","明确说停，就停下来。"],"later":["她说：“晚上八点再问我一下，我回家量量裤子。”","亲，考虑好下单了吗？","她答应的是量裤长。先接着她关心的事往下聊。","按刚才说好的来问一声。您手上那条穿平底鞋时刚好的裤子，内长是多少厘米？","我这两条样裤分别是 66 和 72 厘米，咱们可以先比比。","等到晚上八点再问。只核对约好的尺寸，不把愿意比较当成已经下单。"]}},{"key":"teach","label":"教技能","role":"手机摄影课","job":"我一个人教手机拍照","ad":"手机摄影小课开始招生，零基础可学，干货满满，欢迎咨询。","customer":"我做的蛋糕明明很好看，手机一拍就灰。是不是得买灯？","reason":"先让她用手边的蛋糕试一次。看到哪一步最难，才知道她希望你教什么。","post":["蛋糕一拍就灰，买补光灯前先试着换个位置。","在窗边，拿同一块蛋糕，手机和蛋糕的距离别变，也先别开滤镜。","你现在最想拍清楚的是奶油的纹路，还是蛋糕整体的颜色？"],"steps":[["第一张","镜头对着窗，点一下奶油对焦。"],["第二张","转到侧面，让窗户在手边，点同一处奶油。"],["对照","两张放大看，哪张纹路清楚？"]],"proof":"拿同一块蛋糕做一次窗户在正前方和侧面的对照，保持距离、对焦位置和滤镜条件不变。还没拍过，不预告结果。","shotTitle":"蛋糕拍出来发灰，先别急着买灯","shots":[["拍下窗和桌上的蛋糕","蛋糕拍出来灰，要买灯吗？"],["移动手机，让窗户从正前方转到侧面","换到侧面，同样距离，点同一处奶油。"],["两次实拍并排放大","哪张奶油纹路更清楚？"]],"askBack":"邀请对方告诉我想拍清纹路还是还原颜色。不要预设试拍结论。","teaching":"先教对方做一次小实验。对方说出卡在哪一步，接下来才知道该讲光线还是颜色。","prices":[["小班示范 · 60 分钟","99 元 / 人"],["一对一点评 · 45 分钟","269 元 / 次"]],"limit":"小班不逐张点评。一对一看 3 张作品。时间和余位另核。","policy":"小班示范 60 分钟，99 元一人，不含逐张点评。一对一 45 分钟，269 元一次，包含 3 张作品的点评。开课时间、余位另核，不承诺拍摄效果。","customerGoal":"“想学拍照”和“想让老师帮我看作品”，对应的服务不同。","B":{"ask":["我也想学，收费多少？能帮我看看我拍的蛋糕吗？","99 元，包你学会。","99 元的小班没有个人点评，也不能承诺效果。","小班 60 分钟，每人 99 元，跟着做窗边用光练习。想让我单独看 3 张照片，可以选 45 分钟一对一，269 元一次。时间和余位我还得核一下。","您想先跟着练，还是想把自己的照片逐张看一遍？","问的是价格和能否点评，两个问题都要接住。"],"budget":["我只能花 100 元，能先学一点吗？","那就 99，三张照片我都单独帮你改。","把一对一服务加到小班里，超出了原定范围。","100 元以内可以选 99 元的小班，60 分钟，跟着做一次用光练习。小班不逐张点评，时间和余位还要查。","先跟着做一遍，这种安排合适吗？","给出预算内做得到的选择，也说清楚不包含的部分。"],"quiet":["报价发过去了，客户没回。","名额只剩最后一个了。","没有核过名额，也没有获准再次提醒。","先不联系。记录“已介绍课程价格，未回复”。","回看她还问了能否点评。下次她主动询问时，先交代两种课的区别。","不编理由催报名。先查上一次有没有漏答。"],"stop":["我暂时不学，请不要再发课程信息。","最后一节试听课，真不来看看吗？","对方已经要求停止联系。","停止推荐，取消后续课程提醒。","记录“不再接收课程信息”。不要把拒绝解释成等待优惠。","明说不用继续联系，就不再安排跟进。"],"later":["她说：“明天上午联系我吧，我先想想要不要单独点评。”","现在可以报名付款了吗？","她想先弄清哪种课适合她，还没决定报名。","按昨天约的时间，我来问问。您想跟着练一次窗边用光，还是想让我单独看您拍的蛋糕？","前者小班每人 99 元，后者一对一看 3 张照片，269 元一次。时间和余位我再核对。","按她约定的时间和内容回复，别把同意联系当成同意付费。"]}}];
+/* Interactive examples for independent operators. Shared by the static render and local controls. */
+function createSoloViews(stories) {
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const icon=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
+ const join=(arr,sep='\n')=>arr.filter(k=>k!==undefined&&k!==null).join(sep);
+ const storyBy=id=>stories.find(x=>x.key===id)||stories[0];
+ const scenesA=[['post','朋友圈文案'],['reel','15 秒口播']];
+ const scenesB=[['ask','刚问价'],['budget','预算有限'],['later','约好再聊'],['quiet','没回消息'],['stop','明确拒绝']];
+ const regular=scene=>['ask','budget','later'].includes(scene);
+ const titleA='朋友圈天天发，<br><em>怎么只有熟人点赞？</em>';
+ const titleB='客户问完价，<br><em>怎么就没下文了？</em>';
+ const pacing=['0–4 秒','4–10 秒','10–15 秒'];
+ const fieldLabels={A:['我做什么生意','顾客最常问的一句话','我能教他的一个小办法','最后，只问一件好回答的事'],B:['我做什么生意','客户刚才怎么说','可以告诉客户的价格和服务范围','还想跟客户确认的一句话']};
+ const hints={A:['例如，帮人剪口播视频','说错一句，要从头录吗？','停两秒，重说刚才那句，剪辑时更容易找到。','你常卡在开头，还是中间忘词？'],B:['例如，帮人剪口播视频','一条多少钱，今晚要用。','60 秒内 150 元，含字幕和一次小改。','方便说说原片有多长吗？']};
+ const modes=(pairs,active,kind,label)=>'<div class="walk-tabs solo-'+kind+'" role="group" aria-label="'+esc(label)+'">'+pairs.map(([key,text])=>'<button type="button" data-'+kind+'="'+key+'" aria-pressed="'+(key===active)+'">'+text+'</button>').join('')+'</div>';
+ const tools=(k,scene)=>'<div class="walk-end"><details class="walk-prompt"><summary>'+icon('copy')+'<span>看我怎么问 AI</span><i aria-hidden="true"></i></summary><div class="walk-promptbody"><p>复制下面的问法，放进你常用的 AI。换成自己的资料时，先删掉客户姓名、电话和公司机密。</p><pre data-prompt></pre><div class="walk-ops"><button type="button" data-action="ask">复制问法</button><button type="button" data-action="take">保存案例和填空模板</button></div><p class="walk-help">案例与价格为教学模拟。页面不连接外部 AI。使用前请核对事实，自己决定是否发布或发送。</p></div></details><button type="button" class="walk-try" data-action="try" aria-expanded="false" aria-controls="try'+k+'">'+(k==='A'?'用我的生意写一条':'用我的价表练回复')+icon('arrow')+'</button></div>';
+ function heading(k,st){
+  return '<div class="walk-id"><span class="kicker">'+(k==='A'?'第一课　/　AI 选题与脚本':'第二课　/　企业知识库与报价')+'</span><small>个人创业者 · 模拟示范</small></div>'+
+   '<div class="solo-top"><span>选个像你的生意</span>'+modes(stories.map(s=>[s.key,s.label]),st.key,'trade','切换经营场景，两课联动')+'</div>';
  }
- function change(value,button){
-   if(!Object.prototype.hasOwnProperty.call(lesson,value))return;
-   const before=button.getBoundingClientRect().top;
-   current=lesson[value];selectOne('scene',value);
-   pick('[data-fact]').textContent=current.fact;
-   const result=pick('[data-result]');result.innerHTML=current.doc;
-   pick('[data-prompt]').textContent=current.ask;
-   if(!reduced.matches&&result.animate)result.animate([{opacity:.65},{opacity:1}],{duration:240});
-   const delta=button.getBoundingClientRect().top-before;
-   if(Math.abs(delta)>1)window.scrollBy({top:delta,behavior:'instant'});
-   if(innerWidth<=820){
-      const top=button.closest('.walk-change').getBoundingClientRect().top;
-      const header=document.querySelector('body > header')?.getBoundingClientRect().height||0;
-      if(top>header+48||top<header)button.closest('.walk-change').scrollIntoView({block:'start',behavior:'instant'});
+ function facts(st,k){
+  return k==='A'?'<div class="solo-before"><small>我原来这样发</small><p>“'+esc(st.ad)+'”</p></div><div class="walk-source"><small>翻翻聊天记录，顾客在问什么？</small><blockquote>“'+esc(st.customer)+'”</blockquote></div><p class="walk-instruct">'+esc(st.reason)+'</p>':
+   '<div class="walk-source price-card"><small>我的知识库，从这张价目表开始</small>'+st.prices.map(([q,v])=>'<div><span>'+esc(q)+'</span><b>'+esc(v)+'</b></div>').join('')+'<p>'+esc(st.limit)+'</p></div><p class="walk-instruct">'+esc(st.customerGoal)+'</p>'
+ }
+ function outputText(st,k,scene){
+   if(k==='A')return scene==='post'?join([st.post[0],'',st.post[1],...st.steps.map(([a,b],i)=>(i+1)+'．'+a+'　'+b),'',st.post[2]]):join([st.shotTitle,'',...st.shots.map(([a,b],i)=>pacing[i]+'　拍摄　'+a+'\n口播　'+b+'\n')]);
+   return join([st.B[scene][3],st.B[scene][4]]);
+ }
+ function ask(st,k,scene){
+   if(k==='A')return join([st.job+'。原来我发的是“'+st.ad+'”','这次顾客问我“'+st.customer+'”','我能做的示范是，'+st.proof,'请抓住他正要解决的一件事，'+(scene==='post'?'把广告改成一条能直接发的朋友圈。第一句说他的处境，中间教一个今天就能用的办法，最后只问一个好回答的小问题。':'写成 15 秒的竖屏口播，分 3 镜。每镜写时长、动作和口播，先说难题，再示范，最后问一句。'),st.askBack,'像和一个人聊天。别喊口号，不编造案例、销量、评价或效果。']);
+   return join([st.job+'。请只用我提供的这张业务卡。','【业务卡】'+st.policy,'【当前情况】'+st.B[scene][0],scene==='later'?'这是客户明确约好的联系时间。请只谈约定的事，别催付款。没有约定时不要照发。':undefined,regular(scene)?'写一条我能读给客户听的微信回复。能确认的先答，讲清价格对应的范围，不替我答应交期或优惠。若有决定报价的缺口，只问一个最重要的问题。有预算上限时，只提供确实能做的选项。':'只做内部记录。分开已经发生的事和不能确定的原因，不起草发给对方的消息。'+(scene==='quiet'?'找出上一次可能漏答的问题，不揣测对方，也不安排催单。':'记录拒绝并停止联系，不做后续推销。'),regular(scene)?'最后单独列出我需要核实的内容，不把内部判断写进客户回复。':undefined]);
+ }
+ function result(st,k,scene){
+   const isA=k==='A',msg=st.B[scene],asPost=scene==='post';
+   const body=isA?asPost?
+    '<div class="walk-types"><span>改好的一条朋友圈</span><small>'+st.role+'</small></div><h3>'+esc(st.post[0])+'</h3><p class="solo-lead">'+esc(st.post[1])+'</p><ol class="solo-three">'+st.steps.map(([title,text],i)=>'<li><span aria-hidden="true">0'+(i+1)+'</span><b>'+title+'</b><p>'+esc(text)+'</p></li>').join('')+'</ol><p class="solo-invite">'+esc(st.post[2])+'</p>':
+    '<div class="walk-types"><span>手机拿起来就能拍</span><small>15 秒 · 3 镜</small></div><h3>'+esc(st.shotTitle)+'</h3><ol class="solo-takes">'+st.shots.map(([action,words],i)=>'<li><small>'+pacing[i]+'</small><div><b>'+esc(action)+'</b><p>“'+esc(words)+'”</p></div></li>').join('')+'</ol>':
+    '<div class="walk-types"><span>'+st.role+' · '+(regular(scene)?'客户来信':'最新情况')+'</span><small>'+scenesB.find(row=>row[0]===scene)[1]+'</small></div><h3>'+esc(scene==='ask'||scene==='budget'||scene==='stop'?'“'+msg[0]+'”':msg[0])+'</h3><div class="solo-miss"><small>容易踩的坑</small><p>“'+esc(msg[1])+'”</p><p>'+esc(msg[2])+'</p></div><div class="solo-reply"><small>'+(scene==='later'?'仅在约定时间 · 参考回复':regular(scene)?'参考回复 · 发前自己核对':'只做内部记录 · 不发给客户')+'</small><p>'+esc(msg[3])+'</p><p>'+esc(msg[4])+'</p></div>';
+   return body+'<div class="solo-copyrow"><button type="button" data-action="copy-result">'+icon('copy')+(isA?asPost?'复制朋友圈示范':'复制拍摄脚本':regular(scene)?'复制回复草稿':'复制内部记录')+'</button></div>'
+ }
+ function tip(st,k,scene){
+   return k==='A'?(scene==='post'?st.teaching:'先按正常语速读一遍。说不完就删一句，动作要拍得清。'):st.B[scene][5]
+ }
+ function example(st,k,scene){
+   let a=k==='A';
+   return '<div class="walk-example"><div class="walk-input"><h2 id="walkTitle'+k+'">'+(a?titleA:titleB)+'</h2>'+
+   '<p class="walk-say"><strong>'+esc(st.job)+'。</strong> '+(a?'我让 AI 从顾客的原话里找选题，写成一条朋友圈或一段口播。':'我把价格和服务范围写进知识库，让 AI 查完再帮我回微信。')+'</p><div data-facts>'+facts(st,k)+'</div>'+
+   '<div class="walk-change"><p>'+(a?'同一个问题，选一种发法':'客户换个说法，看看怎么接')+'</p>'+modes(a?scenesA:scenesB,scene,'scene',a?'内容形式':'客户的反应')+'</div></div>'+
+   '<div class="walk-result"><div class="walk-document '+(a?'story-sheet':'bill-sheet')+'" data-result aria-live="polite" aria-atomic="true">'+result(st,k,scene)+'</div><div class="walk-take"><b>'+(a?'选题窍门':'报价窍门')+'</b><p data-takeaway>'+esc(tip(st,k,scene))+'</p></div></div></div>'
+ }
+ function file(st,k,scene){
+   const a=k==='A',msg=st.B[scene];
+   const title=a?(scene==='post'?'朋友圈选题':'15 秒口播脚本'):'知识库与报价';
+   return join(['子牛课堂 · '+title+'　/　'+st.role+'（模拟练习）','',a?'顾客问　'+st.customer:'业务卡　'+st.policy,a?'原稿　'+st.ad:'本次情况　'+msg[0],'',a?'改稿示范':regular(scene)?'参考回复草稿':'仅供内部记录，不发送',outputText(st,k,scene),'','自己核对　'+tip(st,k,scene),'','给 AI 的话',ask(st,k,scene),'','换成自己的生意，把下面的括号填好后再单独复制给 AI。请先去掉姓名、电话、具体地址和公司机密。',personal(k,scene,fieldLabels[k].map(s=>'【'+s+'】')).prompt,'',a?'下次试发时记下多少位不同的顾客问到了自己的具体需要。点赞不代表询价。':'区分问价、愿意继续沟通和实际成交。先核实，再由你自己决定是否发送。']);
+ }
+ function personal(k,scene,answers){
+   const [job,raw,idea,close]=answers, a=k==='A';
+   const clean=s=>s.replace(/^[“「"]+|[」”"]+$/gu,'').trim();
+   const q=clean(raw);
+   const reference=idea||'还没有提供，不能编造';
+   const missing=close||'待核对';
+   const input=q.replace(/\s+/g,'');
+   const refused=/请勿(?:打扰|联系|推销|推荐|再发)|谢绝(?:推销|联系|推荐)|拒绝(联系|推荐|购买|推销|再聊|接收)|退订|不再接收|不感兴趣|不考虑了|不需要了|暂时不用|先不(买|做|要|报|学|考虑)了|^(不用了|不用啦|不了|不要了|不做了|不买了|不需要|没兴趣)[，。！!,.～~、谢哈]|^(不用了|不用啦|不要了|不做了|不买了|不需要|没兴趣)$|(?:不用|不必|不要|别|不再|停止|取消).{0,7}(联系|打扰|发给我|给我发|发了|发消息|再发|推送|推销|推荐|打电话|提醒|加我)/u.test(input);
+   const state=!a&&refused?'stop':
+     !a&&scene!=='stop'&&/(已读未回|没回音|没下文|没动静|没消息|没答复|没再理|不回复了|不回消息|没再回|一直没回|没有回复|尚未回复|未回复|没回复|(?:对方|客户|顾客|买家|他|她|还|一直|但是|却|^)(?:都|也|还)?没(?:有)?回(?:我|信|消息|。|了|，|$))/u.test(input)?'quiet':scene;
+   const situation=(a?scenesA:scenesB).find(m=>m[0]===state)[1];
+   const common=['我做的业务是“'+job+'”。','顾客原话或情况　'+q];
+   if(a){
+    const mode=scene==='post'?'一条可以直接发的朋友圈':'一份 15 秒短视频口播脚本，写出三个镜头、每镜秒数、拍什么和说什么';
+    const prompt=join([...common,'我能现场示范的做法　'+reference,'我希望对方能回答的问题　'+missing,
+    '围绕客户最担心的一件事，写'+mode+'。开头就让人认出自己的难题，中间教一个马上能试的小办法，最后只留一句容易回答的问话。不能编经历、数据和效果。若我没给出能验证的做法，先问我要证据，不写假结果。']);
+    const draft=scene==='post'?join(['“'+q+'”','',idea||'【还缺一步，补上你能现场演示的办法】','',close||'【补一句顾客能直接回答的小问题】']):join(['0–4 秒　镜头对准客户遇到的难题。','说　“'+q+'”','','4–10 秒　拍自己演示的动作。','说　'+(idea||'【先补充可以演示的办法】'),'','10–15 秒　停在刚才的动作上。','说　'+(close||'【请补上你想问顾客的一句话】')]);
+    return {prompt,draft,heading:situation+' · 我的初稿',tip:'去掉产品名，还有一句能帮到顾客吗？试着把那一句拍出来。'}
    }
+   const noSend=!regular(state);
+   const prompt=join([...common,'情况　'+situation,state==='later'?'先确认原话中有明确的联系许可和约定时间。没有明确约定只作内部核对，不能主动联系。':undefined,noSend||state==='later'?undefined:'已核实的业务卡　'+reference,noSend?undefined:'想向客户确认　'+missing,noSend?'仅限内部复盘，不写给客户的消息。记录已知情况，未知的原因保持未知。'+(state==='stop'?'明确拒绝，不再联系。':'未得到允许，不安排后续联系。'):state==='later'?'只在约定时间核对约好的问题，不附加报价、折扣或推销。请将联系前要核实的事项和该问的那句话分开。':'按上面的资料写一条简短的微信回复草稿。先说可以核实的价格和范围，说明没确认的部分。预算不够就核对能做的范围。没有价格依据先问我，不编数字、不擅自降价或承诺交期。最多问客户一个关键问题。若实际是未回复或拒绝，只供内部复盘，不拟对外回复。']);
+   const end=s=>/[，,。！!？?…]$/.test(s)?s:s+'。';
+   const follow=close||'【补一句能确认服务范围的问题】';
+   const draft=noSend?join(['仅供内部记录　'+situation,'现状　'+q,state==='stop'?'客户已拒绝，停止推荐。':'没有回复，原因未知。不主动追加消息。']):
+     state==='later'?join(['先核对双方约定的时间和要谈的事。没有约好就不主动联系。','',close?'到约定时间再问':'还缺一个约定的问题',close?'按我们说好的，我来确认一下。'+close:'【补上客户同意你再问的那件事】']):
+     join(['客户需求　'+q,state==='budget'?'核实这个预算内能做哪部分，不擅自打折。':'核实服务范围和交期。','',idea?'回复草稿 · 先核实再发':'暂无价格依据，先核实再报。',idea?end(idea):'【先补上确认过的价格和服务范围】',follow]);
+   return {prompt,draft,heading:noSend?'只记下来，不发给对方':state==='later'?'我的约定记录':'我的报价准备单',tip:noSend?'这次只整理内部记录。不要发送给客户。':'把下面的问法交给常用的 AI，核对草稿里的每个数字和承诺。'}
  }
- const say=(label,detail,correct)=>{
-   const lead=document.createElement('strong'),note=document.createElement('p');
-   lead.textContent=label;note.textContent=detail;
-   verdict.replaceChildren(lead,note);verdict.dataset.answer=correct?'yes':'again';
- };
- function clearVerdict(){verdict.replaceChildren();verdict.removeAttribute('data-answer')}
- function resetBag(){
-   review.hidden=true;outcome='';pick('[data-own]').textContent='';clearVerdict();selectOne('outcome','');
-   pick('[data-error]').textContent='';pick('[data-action="reveal"]').hidden=false
+ function exercise(k){
+   const a=k==='A';
+   return '<div class="walk-work" id="try'+k+'" hidden><div class="walk-practicehead"><span>动手试一次</span><button type="button" data-action="back">← 回看示范</button></div>'+
+    '<h3 id="tryTitle'+k+'" tabindex="-1">'+(a?'翻一条客户留言，写今天能发的内容':'带着一条询价，整理自己的业务卡')+'</h3>'+
+    '<p class="solo-local">只在本页整理，刷新会清空。用代称练习，别填姓名、电话和内部资料。</p>'+
+    '<form class="solo-form" novalidate autocomplete="off"><div class="solo-formats"></div><p data-practice-help hidden></p><div class="walk-draft">'+fieldLabels[k].map((label,i)=>'<label>'+label+(i>1?' <small>选填</small>':'')+'<textarea rows="'+(i<2?2:3)+'" name="field'+i+'" maxlength="'+(i===0?65:240)+'" placeholder="'+esc(hints[k][i])+'"></textarea></label>').join('')+'</div>'+
+    '<p data-error role="status"></p><div class="walk-ops"><button type="submit">整理'+(a?'初稿':'业务卡')+'和 AI 问法</button><button type="button" data-action="fill">用剪辑师的例子试试</button><button type="button" data-action="reset">清空</button></div></form>'+
+    '<div class="walk-review" hidden><h4 tabindex="-1"></h4><p class="solo-lines" data-own></p><p class="walk-help" data-tip></p><h5>给 AI 的话</h5><p class="solo-lines" data-mine></p><div class="walk-ops"><button type="button" data-action="own-copy">复制我的 AI 问法</button><button type="button" data-action="own-save">保存我的练习</button><button type="button" data-action="edit">再改一改</button></div></div></div>'
  }
- const gaps={fits:'这台电脑带着这只壳，拉链能拉到底。换个型号，还得重新试。',tight:'带上这个壳，拉链还差两厘米。你用的是哪款电脑和保护壳？'};
- function markShirtMode(value){
-   shirt=value;selectOne('shirt',value);pick('[name="total"]').value='';
-   review.hidden=true;clearVerdict()
+ function start(k){
+   const a=k==='A',st=stories[0],scene=a?'post':'ask';
+   const end=tools(k,scene).replace('<pre data-prompt></pre>','<pre data-prompt>'+esc(ask(st,k,scene))+'</pre>');
+   return '<div class="walk solo" data-walk="'+k+'">'+heading(k,st)+example(st,k,scene)+end+(a?'<a class="solo-forward" href="#practice" data-go-quote>有人来问价了，下一句怎么回？'+icon('arrow')+'</a>':'')+exercise(k)+'</div>'
  }
- function quotePractice(ask){
-   const raw=pick('[name="total"]').value.trim().normalize('NFKC').replace(/\s*元$/,'');
-   const valid=/^(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d{1,2})?$/.test(raw);
-   const entered=valid?Number(raw.replace(/,/g,'')):NaN;
-   const row=shirt==='mixed'?[30,20]:shirt==='same'?[50]:[];
-   const sum=row.reduce((n,q)=>n+q*(q<50?32:28),0);
-   review.hidden=true;
-   if(ask&&shirt==='unknown'){
-     pick('[name=total]').value='';
-     say('对，先问颜色。','“这 50 件分别要什么颜色，每种各几件？” 确认每种颜色的数量以后，再判断哪种能打折。',true);review.hidden=false
-   }else if(ask){
-     say('颜色和件数都给了，可以算货款。','运费还没核实，先把货款单列。看看每一种颜色有几件。',false)
-   }else if(shirt==='unknown'){
-     say('先别给客户报一个确定的金额。','客户只说总数，没说每种颜色各几件。试试“资料不够，先问客户”。',false)
-   }else if(!valid||!Number.isFinite(entered)){
-     say('请填一个货款金额。','例如 1200。只填金额，不用写算式。没填金额不代表零元。',false)
-   }else if(entered===sum){
-     say(shirt==='mixed'?'算对了，两种颜色分开算。':'算对了，白色这一款满 50 件。',shirt==='mixed'?'白色 30 × 32，蓝色 20 × 32，合计 1,600 元。两种颜色都不够 50 件。':'50 × 28 = 1,400 元。只换了颜色分配，收货地址没有变。',true);
-     review.hidden=false
-   }else{
-     say('再对一下享受折扣的条件。',shirt==='mixed'?(entered===1400?'你把两个颜色凑到了一起。':'')+'白色 30 件、蓝色 20 件，哪一种单独满了 50 件？两行分别计算再相加。':'这一单 50 件全是白色。满 50 件时，这种颜色每一件都用优惠价。',false)
-   }
-   const edge=window.innerHeight-60;
-   if(verdict.getBoundingClientRect().bottom>edge)verdict.scrollIntoView({block:'center',behavior:'instant'})
- }
- for(const link of document.querySelectorAll('a[href="'+(a?'#lesson':'#practice')+'"]')){
-   link.addEventListener('click',()=>{if(!work.hidden){walk.closest('section').setAttribute('aria-labelledby','walkTitle'+k);work.hidden=true;example.hidden=bar.hidden=false;go.setAttribute('aria-expanded','false')}})
- }
- if(a){
-    for(const el of each('input'))el.addEventListener('input',resetBag);
- }else{
-    pick('form').addEventListener('submit',e=>{e.preventDefault();quotePractice(false)});
-    pick('[name="total"]').addEventListener('input',()=>{clearVerdict();review.hidden=true});
- }
- walk.addEventListener('click',e=>{
-   const b=e.target.closest('button');if(!b||!walk.contains(b))return;
-   const d=b.dataset;
-   if(d.scene){change(d.scene,b);return}
-   if(d.shirt){markShirtMode(d.shirt);return}
-   if(d.outcome){
-     outcome=d.outcome;selectOne('outcome',outcome);say('按这个结果收尾',gaps[outcome],true);return
-   }
-   if(d.action==='ask')return copyText(current.ask,'问法已复制，粘贴到你常用的 AI 即可');
-   if(d.action==='take')return downloadWorkshopText(a?'子牛课堂-15秒短视频脚本.txt':'子牛课堂-礼盒报价规则.txt',current.file);
-   if(d.action==='try'){view('exercise');return}
-   if(d.action==='back'){view('example');return}
-   if(d.action==='missing'){quotePractice(true);return}
-   if(d.action==='reveal'){
-     const first=each('input').find(input=>!input.value.trim());
-     if(first){
-       pick('[data-error]').textContent=first.name==='shot'?'先写一个动作，镜头里能看到什么？':'再写一句开场白，回应这位顾客。';
-       first.focus();return
-     }
-     pick('[data-error]').textContent='';pick('[data-own]').textContent='拍　'+pick('[name=shot]').value.trim()+'\n说　'+pick('[name=voice]').value.trim();review.hidden=false;b.hidden=true;focusHere(pick('.walk-review h4'));return
-   }
-   if(d.action==='practice-copy'){
-     const brief=a?'帆布包试装 · 拍摄草稿\n顾客问　电脑装了保护壳，塞进这个包还能拉上拉链吗？\n镜头　'+pick('[name=shot]').value.trim()+'\n口播　'+pick('[name=voice]').value.trim()+'\n'+(outcome?'假设情境的参考结尾　'+gaps[outcome]:'结尾待试装')+'\n实拍务必以同一台电脑、同一个壳和样包的实际结果为准。':'工作服报价卡（模拟练习）\n'+pick('.walk-review p').textContent;
-     copyText(brief,a?'已复制你的拍摄草稿':'已复制工作服报价规则');return
-   }
-   if(d.action==='reset'){
-     if(a){resetBag();for(const el of each('input'))el.value='';pick('input').focus()}
-     else {markShirtMode(shirt==='mixed'?'same':shirt==='same'?'unknown':'mixed');pick('[data-shirt][aria-pressed=true]').focus()}
-   }
- })
+ return {esc,storyBy,start,facts,example,result,ask,outputText,personal,file,regular,modes,tip,scenesA,scenesB,hints};
 }
-for(const el of document.querySelectorAll('[data-walk]'))wireWalkthrough(el);
 
+const makeClass=createSoloViews(soloStories);
+const soloRoots=Array.from(document.querySelectorAll('.solo[data-walk]'));
+const soloState={trade:soloStories[0].key,A:'post',B:'ask'};
+const getStory=()=>makeClass.storyBy(soloState.trade);
+function soloShow(el,force=false){
+ const r=el.getBoundingClientRect();
+ const bar=document.querySelector('body > header')?.getBoundingClientRect().bottom||0;
+ if(force||r.top<bar||r.top>bar+70)el.scrollIntoView({behavior:'instant',block:'start'});
 }
+function swapBusiness(key,active){
+ if(!soloStories.some(st=>st.key===key)||key===soloState.trade)return;
+ const top=active.querySelector('.solo-top'),before=top.getBoundingClientRect().top;
+ soloState.trade=key;
+ const st=getStory();
+ for(const root of soloRoots){
+   const k=root.dataset.walk;
+   root.querySelectorAll('[data-trade]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.trade===key)));
+   const el=root.querySelector('.walk-example');
+   const temp=document.createElement('template');temp.innerHTML=makeClass.example(st,k,soloState[k]);
+   temp.content.firstElementChild.hidden=el.hidden;
+   el.replaceWith(temp.content.firstElementChild);
+   root.querySelector('[data-prompt]').textContent=makeClass.ask(st,k,soloState[k])
+ }
+ const shift=top.getBoundingClientRect().top-before;
+ if(Math.abs(shift)>1)window.scrollBy({top:shift,behavior:'instant'});
+ soloShow(top)
+}
+function wireSolo(root){
+ const k=root.dataset.walk,isA=k==='A';
+ const get=sel=>root.querySelector(sel);
+ const section=root.closest('section'),end=get('.walk-end'),top=get('.solo-top'),work=get('.walk-work'),form=get('form'),review=get('.walk-review'),go=get('[data-action=try]'),error=get('[data-error]');
+ const fields=Array.from(form.querySelectorAll('textarea'));
+ let personal=null,formMode=soloState[k],practiced=false,preset=null;
+ const focusOn=h=>{if(!h.hasAttribute('tabindex'))h.setAttribute('tabindex','-1');h.focus({preventScroll:true});soloShow(h,true)};
+ function modeSwitch(next){
+   const sceneSet=isA?makeClass.scenesA:makeClass.scenesB;
+   if(!sceneSet.some(x=>x[0]===next))return;
+   soloState[k]=next;
+   root.querySelectorAll('[data-scene]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.scene===next)));
+   const st=getStory(),stage=get('[data-result]'),tabs=get('.walk-change');
+   const y=tabs.getBoundingClientRect().top;
+   stage.innerHTML=makeClass.result(st,k,next);
+   get('[data-prompt]').textContent=makeClass.ask(st,k,next);
+   get('[data-takeaway]').textContent=makeClass.tip(st,k,next);
+   const d=tabs.getBoundingClientRect().top-y;if(Math.abs(d)>1)window.scrollBy({top:d,behavior:'instant'});
+   if(innerWidth<=820)soloShow(tabs);
+   else if(stage.getBoundingClientRect().bottom>innerHeight||stage.getBoundingClientRect().top<70)soloShow(get('.walk-example'),true);
+   if(!reduced.matches&&stage.animate)stage.animate([{opacity:.65},{opacity:1}],{duration:190})
+ }
+ function usePreset(){
+   preset=makeClass.hints[k].slice();
+   preset[0]='剪辑口播视频';
+   if(!isA){
+     preset[1]={ask:'剪一条多少钱，今晚能交吗？',budget:'一条只有 100 元的预算，能不能剪？',later:'客户让我下午 3 点再跟他核对原片时长。',quiet:'我发了价目表，客户一直没回。',stop:'这单不做了，请不要再联系我。'}[formMode];
+     preset[2]=formMode==='ask'?'成片 60 秒内 150 元，含字幕和一次小改。今晚能否交片还要看原片和排期。':formMode==='budget'?'如果您已经剪好了，60 秒内只加字幕是 100 元。需要我从原片开始剪，含字幕和一次小改是 150 元。':'';
+     if(formMode==='budget')preset[3]='您手上的是剪好的成片，还是还没剪的原片？';
+     if(!makeClass.regular(formMode))preset[3]='';
+   }
+   fields.forEach((f,i)=>{f.value=preset[i]});
+ }
+ function updatePractice(){
+   if(isA)return;
+   const limited=!makeClass.regular(formMode),follow=formMode==='later',hint=get('[data-practice-help]');
+   fields[2].closest('label').hidden=limited||follow;
+   fields[3].closest('label').hidden=limited;
+   hint.hidden=!limited&&!follow;
+   hint.textContent=limited?'这次只记情况，先不联系客户。':follow?'只在双方约好的时间核对那件事。':'';
+ }
+ function setPractice(which,focus=true){
+   get('.walk-example').hidden=end.hidden=top.hidden=which;
+   work.hidden=!which;if(isA)get('[data-go-quote]').hidden=which;go.setAttribute('aria-expanded',String(which));
+   section.setAttribute('aria-labelledby',(which?'tryTitle':'walkTitle')+k);
+   if(which&&!practiced){
+     formMode=soloState[k];
+     get('.solo-formats').innerHTML=makeClass.modes(isA?makeClass.scenesA:makeClass.scenesB,formMode,'mode',isA?'练习形式':'当前咨询情况');
+   }
+   if(which)updatePractice();
+   if(focus){
+     const title=which?get('h3[tabindex]'):get('h2');
+     title.setAttribute('tabindex','-1');title.focus({preventScroll:true});soloShow(root,true);
+   }
+ }
+ const renderError=(input,text)=>{
+    error.textContent=text;input.setAttribute('aria-invalid','true');input.focus({preventScroll:true});input.scrollIntoView({block:'center',behavior:'instant'})
+ };
+ function resetReview(){
+   error.textContent='';review.hidden=true;personal=null;get('[data-own]').textContent='';get('[data-mine]').textContent='';
+   fields.forEach(f=>f.removeAttribute('aria-invalid'))
+ }
+ form.addEventListener('input',()=>{practiced=true;preset=null;resetReview()});
+ form.addEventListener('submit',e=>{
+   e.preventDefault();resetReview();
+   const raw=fields.map(f=>f.closest('label').hidden?'':f.value.trim());
+   const blank=t=>!t.replace(/[\s“”「」‘’"'，。！、？,.;!?…]/g,'');
+   if(blank(raw[0]))return renderError(fields[0],'先填一项你在做的业务，例如剪短视频。');
+   if(blank(raw[1]))return renderError(fields[1],isA?'填一句顾客当时问你的话。':'先填客户的问题，或描述现在的情况。');
+   const priv=raw.findIndex(t=>/(?:^|\D)1[3-9]\d[ -]?\d{4}[ -]?\d{4}(?!\d)|[\w.+-]+@[\w.-]+\.\w{2,}/.test(t));
+   if(priv>=0)return renderError(fields[priv],'这句里可能有电话或邮箱，请先用代称替换。');
+   personal=makeClass.personal(k,formMode,raw);practiced=true;
+   get('[data-own]').textContent=personal.draft;get('[data-tip]').textContent=personal.tip;get('[data-mine]').textContent=personal.prompt;
+   const h=get('.walk-review h4');h.textContent=personal.heading;review.hidden=false;focusOn(h);
+ });
+ root.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||!root.contains(b))return;
+  const data=b.dataset,s=getStory(),scene=soloState[k];
+  if(data.trade)return swapBusiness(data.trade,root);
+  if(data.scene)return modeSwitch(data.scene);
+  if(data.mode){
+    if(formMode===data.mode)return;
+    const fresh=preset&&fields.every((f,i)=>f.value===preset[i]);
+    formMode=data.mode;practiced=true;resetReview();updatePractice();
+    if(fresh)usePreset();
+    form.querySelectorAll('[data-mode]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.mode===formMode)));
+    return;
+  }
+  if(data.action==='ask')return copyText(makeClass.ask(s,k,scene),'已复制问法，可粘贴到常用的 AI');
+  if(data.action==='take')return downloadWorkshopText('子牛课堂-'+s.role+(isA?'-选题与脚本':'-报价与回复')+'.txt',makeClass.file(s,k,scene));
+  if(data.action==='copy-result'){
+    const inside=!isA&&!makeClass.regular(scene);
+    return copyText((inside?'仅供内部记录，不发送\n':'')+makeClass.outputText(s,k,scene),inside?'已复制内部记录':'已复制示范，请核对后再用');
+  }
+  if(data.action==='try')return setPractice(true);
+  if(data.action==='back')return setPractice(false);
+  if(data.action==='fill'){
+    if(!preset&&fields.some(f=>f.value.trim())){
+      error.textContent='已保留你填写的内容。想用例子时，先点“清空”。';return
+    }
+    resetReview();practiced=true;
+    usePreset();soloShow(form,true);return
+  }
+  if(data.action==='reset'){
+   resetReview();practiced=false;preset=null;fields.forEach(f=>f.value='');fields[0].focus({preventScroll:true});soloShow(form,true);return
+  }
+  if(data.action==='edit'){fields[0].focus({preventScroll:true});soloShow(form,true);return}
+  if(data.action==='own-copy'&&personal)return copyText(personal.prompt,'已复制你的问法');
+  if(data.action==='own-save'&&personal)return downloadWorkshopText('子牛课堂-我的'+(isA?'内容练习':'报价练习')+'.txt',[personal.heading,personal.draft,personal.tip,'给 AI 的话',personal.prompt,'请核实事实、费用和联系许可。练习不会自动发送。'].join('\n\n'))
+ });
+ for(const a of document.querySelectorAll('a[href="'+(isA?'#lesson':'#practice')+'"]'))a.addEventListener('click',()=>{
+   if(!work.hidden)setPractice(false,false);
+   if(!isA&&a.hasAttribute('data-go-quote')&&soloState.B!=='ask'){
+      soloState.B='ask';const st=getStory();
+      const template=document.createElement('template');template.innerHTML=makeClass.example(st,'B','ask');
+      get('.walk-example').replaceWith(template.content.firstElementChild);
+      get('[data-prompt]').textContent=makeClass.ask(st,'B','ask')
+   }
+ });
+}
+soloRoots.forEach(wireSolo);
+}
+
 addMoments();
 rememberClassPosition();
 for(const k of ['A','B']){

@@ -229,6 +229,9 @@ stagePicker.addEventListener('click',event=>{
  const button=event.target.closest('button[data-set]');
  if(!button)return;
  filterTraining(button.dataset.set);
+ if(location.hash==='#guangzhou'&&button.dataset.set!=='public'){
+    history.replaceState(null,'',location.pathname+location.search+'#stage');
+ }
 });
 filterTraining('all');
 for(const link of all('a[href="#stage"]'))link.addEventListener('click',()=>filterTraining('all'));
@@ -341,7 +344,7 @@ async function copyText(value,success='复制成功'){
 function copyItem(type,id){
  const out={
   phone:['13611401368','已复制联系号码'],site:[canonical,'已复制官网链接'],
-  gallery:[canonical+'#stage','已复制培训现场相册链接'],firstClass:[canonical+'#lesson','已复制第一课链接'],secondClass:[canonical+'#practice','已复制第二课链接'],
+  gallery:[canonical+'#stage','已复制培训现场相册链接'],guangzhou:[canonical+'#guangzhou','已复制广州市人事服务中心授课链接'],firstClass:[canonical+'#lesson','已复制第一课链接'],secondClass:[canonical+'#practice','已复制第二课链接'],
   idea:[thoughts[thought][0]+'\n'+thoughts[thought][1]+'\n子牛的 AI 课堂 · 观点整理\n'+canonical+(live?'#ideas-'+(thought+1):''),'已复制观点与官网链接'],
  };
  if(type==='video'){const f=videoById(id);return copyText(videoURL(f),live?'已复制本片观看链接':'已复制现有官网的视频直链')}
@@ -349,7 +352,7 @@ function copyItem(type,id){
 }
 function sharing(){
  const note=live?'手机和电脑共用一个网址。可分享整站，也可直接发一堂课或现场相册。':'本机预览仅在这台电脑上可见。复制的网址和海报二维码会打开原公开站，不能访问本机新版。';
- const lessonLink=live?'<button data-copy="gallery">'+icon('picture')+'培训现场 · 24 张照片</button><button data-copy="firstClass">'+icon('share')+'第一课 · AI 选题与脚本</button><button data-copy="secondClass">'+icon('share')+'第二课 · 企业知识库与报价</button>':'';
+ const lessonLink=live?'<button data-copy="gallery">'+icon('picture')+'培训现场 · 30 张照片</button><button data-copy="firstClass">'+icon('share')+'第一课 · AI 选题与脚本</button><button data-copy="secondClass">'+icon('share')+'第二课 · 企业知识库与报价</button>':'';
  show('small','<h3>分享与名片</h3><p>'+note+'</p><div class="dialogActions"><button data-copy="site">'+icon('copy')+'复制官网网址</button>'+lessonLink+(live&&$('#toolsA')?.open?'<button id="classLink">'+icon('share')+'分享这组课堂尺寸</button>':'')+'<button data-poster="card">'+icon('picture')+'生成个人名片</button><button data-poster="thought">'+icon('picture')+'保存课堂观点海报</button><button data-poster="lesson">'+icon('picture')+'保存课堂户型对比图</button><button data-photo="website">'+icon('share')+'查看官网二维码</button></div>');
 
  if(live&&$('#classLink'))$('#classLink').onclick=()=>copyText(canonical+'#room-'+example.wall+'-'+(example.reserve?1:0),'已复制带尺寸的课堂链接')
@@ -444,6 +447,10 @@ function route(){
  if(match&&videoById(match[1])){movie(match[1],false);return}
  if(modal.open)modal.close();
  if(hash==='#stage')filterTraining('all');
+ if(hash==='#guangzhou'){
+    filterTraining('public');
+    requestAnimationFrame(()=>{if(location.hash===hash&&!modal.open)$('#guangzhou').scrollIntoView({block:'start',behavior:'instant'})});
+ }
  if(hash==='#book'){pickStory(3);jump($('.trail'))}
  const roomLink=hash.match(/^#room-(\d{3})-([01])$/);
  if(roomLink&&+roomLink[1]>=310&&+roomLink[1]<=430&&+roomLink[1]%5===0){
