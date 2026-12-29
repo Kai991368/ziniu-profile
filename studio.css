@@ -1,0 +1,241 @@
+/* Classroom */
+#lesson,#practice,#speech{isolation:isolate}
+.studio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.14fr);gap:clamp(36px,6vw,114px);align-items:center}
+.pitch p{max-width:31em}
+.pitch h2,#speech h2{font-size:clamp(32px,3.12vw,54px);line-height:1.4}
+.coach{margin-top:26px;padding-left:20px;border-left:2px solid #af8548;font-size:16px;line-height:1.95}
+.coach span{font-size:14px;display:block;margin:0 0 6px;color:var(--ochre);letter-spacing:.12em}
+.dark .coach span{color:var(--gold)}
+.toNext{margin-top:30px;width:fit-content}.toNext svg{transform:rotate(90deg)}
+.toNext:hover svg{transform:rotate(90deg) translateX(3px)}
+.plan,.ledger{background:#fdfaf3;color:var(--ink);--muted:#475d70;--line:#dad6cb;box-shadow:0 25px 68px #020b1647;padding:clamp(22px,2.4vw,44px);border-radius:7px}
+.labHead,.measure,.lessonActions,.billHead,.ledgerActions,.labFoot,.deskNav,.moneyRow,.decision,.examTools,.featureFoot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.labHead{padding-bottom:13px;border-bottom:1px solid var(--line)}
+.labHead span{font:bold clamp(20px,1.8vw,28px) var(--serif)}
+.labHead small{font-size:13px;color:#725325;letter-spacing:.03em}
+.measure{margin-top:16px;font-size:15px}
+.measure output{font:600 24px Georgia,serif;color:var(--ochre);font-variant-numeric:tabular-nums}
+#wall{display:block;width:100%;height:30px;appearance:none;-webkit-appearance:none;margin:2px 0 10px;cursor:ew-resize;background:linear-gradient(to right,#ad7a36 0 var(--meter),#ddd7c9 var(--meter) 100%) center / 100% 4px no-repeat}
+#wall::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:20px;height:20px;background:#102c46;border:2px solid #fff9e9;box-shadow:0 0 0 1px #122c46;border-radius:100%}
+#wall::-moz-range-thumb{width:17px;height:17px;background:#102c46;border:2px solid white;border-radius:100%}
+input:focus-visible,textarea:focus-visible{outline:2px solid #b68439;outline-offset:3px}
+#roomRows canvas{width:100%;display:block;height:auto}
+.constraint{cursor:pointer;display:flex;align-items:center;gap:9px;font-size:15px;min-height:40px;width:fit-content}
+.constraint input{margin:0;width:18px;height:18px;accent-color:var(--ink)}
+.insight{padding:12px 15px;background:#f0ebdf;border-left:3px solid #b08c50;margin:9px 0 17px}
+.insight strong,.insight span{display:block}
+.insight span{color:#495767;font-size:14px;line-height:1.55}
+.lessonActions,.ledgerActions{flex-wrap:wrap;gap:12px}
+.lessonActions{justify-content:flex-start;gap:clamp(15px,2.1vw,32px)}
+.lessonActions .gold{font-size:15px;padding:9px 17px;min-height:46px}
+.plan .gold,.own .gold{background:var(--navy);color:white}
+.dark .plan .under,.dark .plan .under:hover{border-color:#b29562;color:var(--ochre)}
+.desk{margin-top:clamp(42px,4vw,74px);border-top:1px solid #fbebc136;scroll-margin-top:8px}
+.deskNav{padding:18px 0 26px;justify-content:flex-start;gap:32px}
+.deskNav button{border-bottom:2px solid transparent;padding-block:8px;color:#d8e3ee;font-weight:500}
+.deskNav button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.shotList,.coachSteps,.auditNotes,#ownBrief{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.3vw,39px)}
+.shotList article{border-left:1px solid #61809a6e;padding-left:clamp(12px,1.6vw,26px)}
+.shotList article:first-child{border-left:0;padding-left:0}
+.shotList time,.coachSteps b{color:var(--gold);font-size:15px;letter-spacing:.04em}
+.shotList h3{font-size:21px;margin:7px 0 12px}
+.shotList p,.coachSteps p,.auditNotes p{font-size:15px;line-height:1.8}
+.shotList q{display:block;margin-top:14px;font-size:16px;line-height:1.85;quotes:"“" "”"}
+.coachSteps,.auditNotes,#ownBrief{grid-template-columns:repeat(3,minmax(0,1fr))}
+.coachSteps b,.auditNotes small{display:block;margin-bottom:10px}
+.coachSteps p{font-size:16px}
+.labFoot{flex-wrap:wrap;justify-content:flex-end;margin-top:24px;gap:12px 22px}
+.labFoot p{font-size:14px;margin-right:auto;line-height:1.8;max-width:72%}
+.labFoot .under{flex:none}
+#ownBrief{margin-top:18px;gap:14px}
+#ownBrief label{display:block;min-width:0;font-size:15px;color:var(--gold)}
+#ownBrief input,textarea.brief{display:block;width:100%;font:16px/1.7 var(--sans);padding:11px 14px;color:var(--navy);margin-top:8px;border-radius:4px;border:1px solid #d6cbb6;background:var(--cream)}
+#ownBrief .labFoot{grid-column:1/-1;margin-top:8px}
+textarea.brief{margin:16px 0;resize:vertical;min-height:clamp(170px,35dvh,400px);background:white}
+dialog.own{width:min(92vw,680px)}
+/* Worksheet */
+.ledger{background:white;border:1px solid #dfd7c9;box-shadow:0 14px 48px #5739140d}
+.priceRule{font-size:15px;line-height:1.8;color:var(--muted);margin:17px 0}
+.shipChoices{display:grid;grid-template-columns:repeat(3,1fr);border-radius:4px;padding:4px;background:#f0ece4}
+.shipChoices button{padding:9px 2px;font-size:15px;border-radius:3px}
+.shipChoices button[aria-pressed=true]{background:var(--navy);color:white}
+#bill{margin:16px 0}
+.moneyRow{padding:9px 0;border-bottom:1px dashed #cec8bc;font-size:15px}
+.moneyRow b{font-weight:600;font-size:18px;font-variant-numeric:tabular-nums}
+.decision{padding:15px 0 11px;color:#4c5966;font-size:15px}
+.decision strong{color:#12664f;font-size:clamp(24px,2.2vw,34px);line-height:1.5}
+.decision.over strong{color:#a33b26}.decision.wait strong{color:#835412}
+#bill p{padding:13px 17px;background:#f8f6ef;font-size:15px;line-height:1.8}
+.audit{margin-top:48px;border-block:1px solid #d6cebf;padding:6px 0;scroll-margin-top:15px}
+.audit summary{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 0;list-style:none}
+.audit summary::-webkit-details-marker{display:none}
+.audit summary b{font:600 clamp(19px,1.7vw,26px) var(--serif);flex:1}
+.audit summary:after{content:"+";font:26px Georgia;color:var(--ochre)}
+.audit[open] summary:after{content:"−"}
+.auditBody{padding:15px 0 28px}
+.auditNotes{background:#f2eee5;padding:24px}
+.auditNotes small{font-weight:bold;color:var(--ochre);font-size:15px}
+.examTools{margin:34px 0 18px;color:var(--ink)}
+.examTools h3{font-size:23px}
+#exam{padding:0;list-style:none;margin:0;counter-reset:trial;display:grid;grid-template-columns:1fr 1fr;column-gap:6%}
+#exam li{position:relative;counter-increment:trial;border-top:1px solid #ddd8cc;padding:14px 0 14px 44px}
+#exam li:before{content:counter(trial,decimal-leading-zero);font:19px Georgia;position:absolute;left:0;top:16px;color:var(--ochre)}
+#exam li span{color:var(--ink);font-size:16px}
+#exam p{margin-top:8px;color:#185d53;font-size:15px}
+#exam small{white-space:nowrap;color:var(--muted)}
+/* On stage */
+#speech{background:radial-gradient(ellipse at 90% 20%,#173855,#07192c 70%)}
+.speechStory{display:grid;grid-template-columns:.83fr 1.17fr;gap:6%;align-items:center}
+.speechStory>div{min-width:0}
+#speech h2{margin-bottom:16px}
+#cueList{margin-top:24px}
+#cueList button,.movieCues button{display:flex;align-items:center;gap:18px;text-align:left;color:#f9f7f0;border-top:1px solid var(--line);padding:13px 0;width:100%}
+#cueList button span,.movieCues button span{font:16px Georgia;letter-spacing:.04em;color:var(--gold);display:flex;align-items:center;gap:8px}
+#cueList svg,.movieCues svg{width:16px;height:16px}
+#cueList button:hover,.movieCues button:hover,.movieCues button.at{color:var(--gold);background:#ecce900c}
+#speech .feature{box-shadow:0 20px 50px #030e1e4d;border:1px solid #e9cd933d}
+.feature .playIcon{width:64px;height:64px}
+.featureFoot{margin-top:14px;font-size:14px}
+.featureFoot button{color:var(--gold)}
+.watchNote{border-left:2px solid #c5aa74;margin-top:32px;padding-left:19px;font:18px/1.9 var(--serif);color:#f7e3ba}
+.movieCues{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;--gold:#f5d79f;--line:#ffffff30}
+.movieCues button{gap:10px;font-size:14px;padding:10px 0}
+.movieCues button span{font-size:14px;gap:4px}
+.movie:has(.movieCues) video{max-height:calc(100dvh - 280px)}
+.mentorStrip{display:flex;gap:14px;margin-top:18px}
+.mentorStrip button{width:min(42%,128px);text-align:left;color:var(--muted);font-size:13px}
+.mentorStrip img{aspect-ratio:1.7;border-radius:3px;margin-bottom:5px}
+.mentorStrip button:hover{color:var(--ochre)}
+.storyImage:has(img[src*="P032"]){aspect-ratio:4/3}
+.storyImage:has(img[src*="P032"]) img{object-fit:contain}
+#story{grid-template-columns:1.25fr 1fr}
+#navigation{gap:clamp(17px,2vw,36px)}
+#menu svg{pointer-events:none}
+.movie video::cue{font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:clamp(14px,2.35vw,32px);color:#fff;background:rgba(1,13,24,.84);font-weight:500}
+.watchNote{text-wrap:balance}
+dialog.roughcut{color:#fff;width:min(94vw,720px)}
+.roughcut #viewer{background:#0b2239;border:1px solid #c8a8724d;padding:clamp(14px,2.5vw,26px);--ochre:var(--gold)}
+.roughHeading,.roughFoot,.scrub{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.roughHeading{margin-bottom:15px}
+.roughHeading strong{font:600 18px/1.5 var(--serif);letter-spacing:.04em}
+.roughHeading span,.camera{font:14px/1.6 var(--sans);color:var(--gold)}
+.roughcut canvas{display:block;width:100%;height:auto;max-width:calc(84dvh - 30px);margin:auto;border-radius:4px}
+.roughCopy{min-height:110px;padding-top:13px}
+.roughCopy p{font-size:18px;line-height:1.64;color:#fffdf7;margin-top:5px}
+.scrub input{min-width:0;flex:1;height:34px;accent-color:var(--gold);cursor:pointer}
+.scrub output{font:14px Georgia;font-variant-numeric:tabular-nums;color:#fff6e6}
+.run{width:40px;height:40px;border-radius:50%;border:1px solid #ddba7c99;display:grid;place-items:center;color:var(--gold)}
+.shotNav{margin:15px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.shotNav button{font-size:14px;text-align:left;padding:8px 2px;color:#d2dbe7;border-top:2px solid #ffffff30}
+.shotNav button[aria-pressed=true]{color:var(--gold);border-color:var(--gold)}
+.shotNav time{font:13px/1.6 var(--sans);display:block;white-space:nowrap}
+.roughFoot .gold{font-size:14px;padding:7px 15px;min-height:42px}
+.roughcut .dialogToast{color:var(--gold)}
+@media(max-width:510px){
+ .roughCopy{min-height:126px}
+ .roughCopy p{font-size:16px}
+ .roughHeading strong{font-size:16px}
+ .shotNav button,.shotNav time{font-size:12px}
+ .roughFoot .under,.roughFoot .gold{font-size:13px;gap:5px}
+ .roughFoot .gold{padding-inline:10px}
+ .roughcut canvas{max-width:100%}
+}
+@media(max-width:370px){
+ .shotNav{grid-template-columns:repeat(2,1fr)}
+ .shotNav button{display:flex;gap:5px;align-items:center}
+ .shotNav time{font-size:11px}
+}
+#speech .feature .playIcon{left:64%;width:clamp(51px,5vw,72px);height:clamp(51px,5vw,72px);color:#f6dfa9;background:#10263ebd;border:1px solid #efd6a5b3;box-shadow:0 0 0 8px #0b152754,0 9px 18px #04090c54}
+#speech .feature:after{background:linear-gradient(0deg,#050f20b3,transparent 43%),linear-gradient(90deg,transparent 38%,#081b3233 66%,#04172a73)}
+.thumb[data-film="7"] .playIcon{left:64%}
+@media(min-width:991px) and (max-width:1080px){
+ #navigation{font-size:14px;gap:13px}
+ .brand,.tools{flex:none}
+}
+@media(max-width:1170px){
+ .studio,.speechStory{gap:4%}
+ .labHead small{font-size:12px}
+ .lessonActions{gap:14px}
+ #navigation{gap:15px}
+ .trail{grid-template-columns:1fr 3.3fr}
+ .pitch h2,#speech h2{font-size:32px}
+}
+@media(max-width:990px){
+ #navigation{gap:0}
+ .studio{grid-template-columns:1fr 1.15fr}
+ .plan,.ledger{padding:21px}
+ .shotList{grid-template-columns:1fr 1fr;row-gap:27px}
+ .shotList article:nth-child(odd){padding-left:0;border:none}
+ .labHead span{font-size:19px}
+ .pitch h2,#speech h2{font-size:28px}
+ .deck .gold,.lessonActions .gold{font-size:14px;padding:8px 11px}
+ .priceRule,.constraint,.shipChoices button,.moneyRow,.ledgerActions .under{font-size:14px}
+ .speechStory{grid-template-columns:1fr 1fr}
+ .featureFoot{flex-wrap:wrap;gap:6px;font-size:13px}
+ .filters{font-size:14px;gap:15px}
+ .labFoot p{max-width:65%}
+ .audit .labFoot p{max-width:none}
+ .movieCues button{font-size:13px;display:block}
+ .movieCues button span{margin-bottom:5px}
+}
+@media(max-width:770px){
+ .studio,.speechStory,.coachSteps,.auditNotes,#ownBrief,#exam{display:block}
+ .pitch h2,#speech h2{font-size:clamp(26px,7.4vw,34px)}
+ .pitch p{max-width:none}
+ .coach{font-size:15px;margin-top:20px;padding-left:15px}
+ .plan,.ledger{margin-top:26px;padding:20px}
+ .plan,.ledger{--ochre:#795425}
+ .pitch .toNext{display:none}
+ .labHead span{font-size:20px}
+ .measure{font-size:14px;margin-top:14px}.measure output{font-size:20px}
+ .insight{font-size:15px}.insight span{font-size:14px}
+ .lessonActions{justify-content:space-between}
+ .deskNav{justify-content:space-between;gap:9px;font-size:15px;padding:9px 0 21px}
+ .desk{margin-top:32px}
+ .shotList{grid-template-columns:1fr;gap:24px}
+ .shotList article,.shotList article:nth-child(odd){position:relative;padding:0 0 0 85px;border:0}
+ .shotList time{position:absolute;top:0;left:0;font-size:13px}
+ .shotList h3{font:600 17px/1.4 var(--sans);margin:0 0 5px}
+ .shotList p,.shotList q{font-size:15px;line-height:1.7}
+ .shotList q{margin-top:5px}
+ .labFoot p{max-width:none}
+ .labFoot{justify-content:flex-start}
+ .coachSteps div+div,.auditNotes div+div{margin-top:19px}
+ #ownBrief label{margin-top:10px}
+ .audit{margin-top:30px}
+ .audit summary b{font-size:18px}
+ .audit summary span{display:none}
+ .auditBody{padding-top:4px}.auditNotes{padding:15px}
+ .examTools h3{font-size:18px}
+ #exam li{padding-left:34px}
+ .decision strong{font-size:26px}
+ .speechStory>div:nth-child(2){margin-top:17px}
+ .featureFoot{font-size:14px;flex-wrap:wrap}
+ #cueList{margin-top:15px}
+ #cueList button{gap:13px;padding:11px 0}
+ .watchNote{font-size:17px;padding-left:13px;margin-top:24px}
+ .movieCues{gap:0;display:block}
+ .movieCues button{display:flex;gap:14px}
+ .movieCues button span{margin-bottom:0}
+ .movie:has(.movieCues) video{max-height:55dvh}
+ .mentorStrip button{width:calc(50% - 7px)}
+ .filters{flex-wrap:wrap;gap:6px 16px}
+}
+@media(max-width:370px){
+ .plan,.ledger{padding:16px}
+ .labHead span{font-size:17px}
+ .labHead small,.shipChoices button{font-size:12px}
+ .lessonActions,.ledgerActions{gap:7px}
+ .lessonActions .gold,.lessonActions .under,.ledgerActions .under,.deskNav button{font-size:13px}
+ .lessonActions .gold{padding:8px}
+ .moneyRow{gap:4px;font-size:13px}.moneyRow b{font-size:15px}
+ .filters{gap:6px 11px;font-size:13px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ dialog.movie{width:94vw}
+ .movie #viewer{max-height:calc(100dvh - 64px)}
+ .movie .exit{top:-39px}
+ .movie video,.movie:has(.movieCues) video{max-height:calc(100dvh - 130px)}
+ .movieCues{display:flex}
+ .movieCues button{font-size:12px;gap:2px}
+}
